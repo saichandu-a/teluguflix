@@ -26,7 +26,7 @@ def smoke(browser, w, h):
     # Exercise the documented player time interface without using a remote stream.
     t.route('https://www.youtube.com/iframe_api',lambda r:r.fulfill(content_type='text/javascript',body='''
     window.YT={Player:class{
-        constructor(frame,config){this.time=0;setTimeout(()=>config.events.onReady({target:this}),0)}
+        constructor(frame,config){window.simulateError=code=>config.events.onError({data:code});this.time=0;setTimeout(()=>config.events.onReady({target:this}),0)}
         seekTo(seconds){this.time=seconds}
         getCurrentTime(){return this.time}
         getDuration(){return 9000}
@@ -70,7 +70,7 @@ def smoke(browser, w, h):
     t.locator('nav a[href="#discover"]').click()
     t.wait_for_selector('#sourceFilter')
     t.select_option('#sourceFilter','multi')
-    assert t.locator('.grid .card').count()==5
+    assert t.locator('.grid .card').count()==11
     check_width()
     t.locator('nav a[href="#anime"]').click()
     t.wait_for_selector('.grid .card')
@@ -78,8 +78,8 @@ def smoke(browser, w, h):
     t.wait_for_selector('.hero')
     t.locator('.shelf a[href="#watch"]').first.click()
     t.wait_for_selector('.grid .quick')
-    assert t.locator('.grid .quick').count() == 21
-    assert t.locator('.grid [data-play]').count() == 20
+    assert t.locator('.grid .quick').count() == 34
+    assert t.locator('.grid [data-play]').count() == 33
     check_width()
     t.locator('.grid [data-play="movie-148265"]').click()
     assert t.locator('#player a').get_attribute('href').endswith('qIYziJAhgP0')
@@ -102,7 +102,8 @@ def smoke(browser, w, h):
     t.locator(f'.grid a[href="#title/movie-{movie["id"]}"]').click()
     t.wait_for_selector('.info')
     check_width()
-    assert t.locator('.box a').get_attribute('href').endswith(f'/movie/{movie["id"]}/watch?locale=IN') or t.locator('.info [data-play]').count() == 1
+    if not t.locator('.info [data-play]').count():
+        assert t.locator('.box a[href*="themoviedb.org"]').get_attribute('href').endswith(f'/movie/{movie["id"]}/watch?locale=IN')
     t.locator('.back').click()
     t.wait_for_selector('.grid')
     assert t.input_value('#search') == movie['original']
@@ -135,6 +136,44 @@ def smoke(browser, w, h):
     assert t.locator('#audioControl').is_hidden()
     t.locator('#closeMovie').click()
     t.wait_for_function("!document.querySelector('iframe').hasAttribute('src')")
+    t.goto(base+'#title/movie-94987')
+    t.wait_for_selector('.info [data-play="movie-94987"]')
+    assert t.get_by_role('link',name='Watch on ZEE5').get_attribute('href').endswith('0-0-sriramarajyam')
+    check_width()
+    t.locator('.info [data-play]').click()
+    t.wait_for_selector('#seekButtons')
+    t.locator('[data-seek="10"]').click()
+    t.evaluate('window.simulateError(101)')
+    assert '/embed/Seg-m3uUqnk?' in t.locator('#player iframe').get_attribute('src')
+    assert 'start=10' in t.locator('#player iframe').get_attribute('src')
+    t.evaluate('window.simulateError(150)')
+    assert t.locator('#openVideo').get_attribute('href').endswith('Seg-m3uUqnk')
+    assert 'YouTube' in t.locator('#channel').text_content()
+    t.select_option('#audioPicker','Hindi')
+    t.evaluate('window.simulateError(100)')
+    assert t.locator('#openVideo').get_attribute('href').endswith('Kj-F4wVyL8s')
+    assert t.locator('#audioLabel').inner_text()=='HI'
+    t.locator('#closeMovie').click()
+    t.goto(base+'#watch')
+    t.locator('.watchLinks [href="#providers"]').click()
+    t.wait_for_selector('#service')
+    check_width()
+    def services(x):
+        p=x.get('providers') or {}
+        return set(p.get('ads',[])+p.get('free',[]))
+    listings=[x for x in data if services(x)]
+    assert t.locator('.count').inner_text().startswith(str(len(listings))+' ')
+    if listings:
+        service=sorted(services(listings[0]))[0]
+        t.select_option('#service',service)
+        t.select_option('#kind','movie')
+        count=sum(x['type']=='movie' and service in services(x) for x in listings)
+        assert t.locator('.count').inner_text().startswith(str(count)+' ')
+    if any(x['type']=='movie' and x['id']==690957 for x in data):
+        t.goto(base+'#title/movie-690957')
+        prime=t.get_by_role('link',name='Watch on Prime Video · Hindi',exact=True)
+        assert '0PCNR8B8EB3051VAMKZ4JOKOM9' in prime.get_attribute('href')
+        check_width()
     if any(x['type']=='movie' and x['id']==1505644 for x in data):
         t.goto(base+'#title/movie-1505644')
         t.wait_for_function("document.querySelector('.info h1')?.textContent==='ENE Repeat'")

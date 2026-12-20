@@ -187,6 +187,16 @@ body[data-view=discover] .filters{margin-top:0}.countBar{display:flex;align-item
  .hero{min-height:100svh;padding:75px var(--pad) 38px}.wordmark{max-height:88px}.copy h1{font-size:38px}.pager.glass{bottom:36px}.syn{-webkit-line-clamp:2}
  #player #openVideo,#retryMovie{padding-inline:6px}#seekButtons button{padding:4px;font-size:12px}
 }
+.watchLinks{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.watchLinks a{display:inline-flex;align-items:center;border-radius:28px;padding:0 14px;min-height:40px;background:#222229;color:#eee;font-size:14px;font-weight:600}
+.watchLinks a:hover,.watchLinks [aria-current]{background:#ffaf58;color:#17120e}
+.guide{max-width:70ch;color:var(--soft);font-size:14px;line-height:1.55}
+.guide a,.guide b{color:#ffb266}
+.guide a:hover{text-decoration:underline}
+.box .guide{margin-top:16px}
+.box .btn{max-width:100%}
+@media(max-width:640px){.filters select{min-width:0;text-overflow:ellipsis}}
+@media(max-width:480px){.watchLinks a{padding:0 9px;font-size:12px}.watchLinks{gap:4px}}
 </style>
 </head>
 <body>
@@ -416,9 +426,26 @@ const library = [
   ],
   "yt": "ij5_LLl3WLw",
   "source": "Telugu Filmnagar"
- }
+ },
+ {"id":94987,"title":"Sri Rama Rajyam","date":"2011-11-17","poster":"/gc2sbV8xhxvhGBbKLgT42SWBj7S.jpg","backdrop":"/874gQae8zVRbSJw5OYRdyZnKTRe.jpg","original":"శ్రీరామరాజ్యం","genres":["Drama"],"runtime":172,"yt":"yY61AftDKcI","source":"Telugu Filmnagar"},
+ {"id":370286,"title":"Mantra 2","date":"2015-08-01","poster":"/vczDZkCdAEkh4H1swtFeQ0dXE41.jpg","backdrop":"/roGrwXxrbZLEcmorZefznnKGqwY.jpg","original":"మంత్ర 2","genres":["Thriller","Horror"],"runtime":110,"yt":"3XrcpaEUVfA","source":"BhavaniHD Movies"},
+ {"id":332832,"title":"Surya Vs Surya","date":"2015-03-05","poster":"/uzVRWHPmZ8hM4NIgCZBKJ8KVCDI.jpg","backdrop":"/9ETi6OKdubYBoulViHvnoaSumpr.jpg","original":"సూర్య వర్సెస్ సూర్య","genres":["Romance","Drama"],"runtime":120,"yt":"BFtJ11Ud8Kk","source":"Thappaka Chudandi"},
+ {"id":81236,"title":"Solo","date":"2011-11-25","poster":"/jDsHU9GGNcsV6roRmNBt9lGto7Q.jpg","backdrop":"/oNFnVPTJ7CIVJnJp7iiCswVWX65.jpg","original":"సోలో","genres":["Romance","Drama"],"runtime":150,"yt":"fqR7JtHv6KI","source":"Aditya Movies"},
+ {"id":132440,"title":"Current","date":"2009-06-18","poster":"/rw4UnqZmNIFhAWd7KvDSrJcUPjJ.jpg","backdrop":"/m6aItAODCOAgWCeBHLDqQjJiKv2.jpg","original":"కరెంట్","genres":["Romance","Drama","Comedy"],"runtime":137,"yt":"k8i6snrlcu4","source":"Shalimar Telugu & Hindi Movies"},
+ {"id":196801,"title":"Yamudiki Mogudu","date":"2012-12-27","poster":"/spKs2rUw6nRDUgHU3JkVMy1uU7E.jpg","backdrop":null,"original":"యముడికి మొగుడు","genres":["Comedy"],"runtime":157,"yt":"yQ5ZGgro23s","source":"SriBalajiMovies"},
+ {"id":137466,"title":"Nuvvu Vasthavani","date":"2000-04-05","poster":"/cE9RFCIGy8OCYdtp3VuZtrKkxV2.jpg","backdrop":"/iuSwDglYykMExAzfBcgLEAkkX9y.jpg","original":"నువ్వు వస్తావని","genres":["Romance","Drama"],"runtime":158,"yt":"JGBtLizULz0","source":"TeluguOne"},
+ {"id":565277,"title":"Kavacham","date":"2018-12-07","poster":"/lZaJhafKDFKGNf42rPU0CMMO55d.jpg","backdrop":"/m2EdaTZW45ZiW3pVDvLBqrXdHGN.jpg","original":"కవచం","genres":["Action","Thriller"],"runtime":143,"yt":"gvfI669RwAg","source":"Mango Indian Films"},
+ {"id":117010,"title":"Bommana Brothers Chandana Sisters","date":"2008-04-18","poster":"/j4p7qafmRvCnIFs8wDDz93FjM4O.jpg","backdrop":null,"original":"బొమ్మన బ్రదర్స్ చందన సిస్టర్స్","genres":["Comedy","Drama"],"runtime":161,"yt":"6BwQeXSQpbU","source":"SriBalajiMovies"},
+ {"id":308306,"title":"Shambo Shiva Shambo","date":"2010-01-14","poster":"/kYKEMmmGjdas16ZpGUADTKIs7lz.jpg","backdrop":"/igZvcejwAncnaeNdajuyLCMHlEf.jpg","original":"శంభో శివ శంభో","genres":["Action","Drama"],"runtime":160,"yt":"WeU2VebnTk0","source":"NiharikaMovies"},
+ {"id":80926,"title":"Dubai Seenu","date":"2007-06-07","poster":"/iccrGs6CXsZbTE2xFClxS2xq37i.jpg","backdrop":"/iNR1SVfSAIpNRmolVgLYQMNV49n.jpg","original":"Dubai Seenu","genres":[],"runtime":150,"yt":"8_nUQEMjFY0","source":"TeluguOne"},
+ {"id":419560,"title":"Nirmala Convent","date":"2016-09-16","poster":"/44RI89ftA0VM7KM1OMAZcyRgdD8.jpg","backdrop":"/zZT8EpIdYr6RVm4kjtwQvLCLx7o.jpg","original":"Nirmala Convent","genres":["Romance"],"runtime":144,"yt":"_OAZD9kh_TM","source":"TFC Movies"},
+ {"id":67902,"title":"Aha Naa Pellanta","date":"2011-03-02","poster":"/qbnK83JmVItFaGwOPxeFTFv7RUB.jpg","backdrop":null,"original":"అహ నా పెళ్ళంట","genres":["Action","Comedy"],"runtime":142,"yt":"jkztmled5Y8","source":"Bhavani Movies"}
 ];
 const providersIN = {
+ 894803:['Prime Video','https://www.primevideo.com/detail/0G2G9F9BZAJUW8XZ2RQ5N3MRBS?tr=in'],
+ 690957:['Prime Video','https://www.primevideo.com/detail/0PCNR8B8EB3051VAMKZ4JOKOM9?tr=in','Hindi'],
+ 94987:['ZEE5','https://www.zee5.com/movies/details/sri-rama-rajyam/0-0-sriramarajyam'],
+ 226197:['ZEE5','https://www.zee5.com/movies/details/bhageeratha/0-0-234344'],
  1505644:['Netflix','https://www.netflix.com/in/title/83303747'],
  579974:['ZEE5','https://www.zee5.com/movies/details/rrr/0-0-1z5145092'],
  801688:['Prime Video','https://www.primevideo.com/detail/0KQU5V0T0FGF8L5L368NKW6INT'],
@@ -428,8 +455,8 @@ const providersIN = {
  1187075:['Netflix','https://www.netflix.com/in/title/81678103']
 };
 function providerButton(x){
- const [name,href]=x.provider;
- return '<a class="btn primary" href="'+href+'" target="_blank" rel="noopener noreferrer">'+icon('external')+' Watch on '+name+'</a>';
+ const [name,href,audio]=x.provider;
+ return '<a class="btn primary" href="'+href+'" target="_blank" rel="noopener noreferrer">'+icon('external')+' Watch on '+name+(audio?' · '+audio:'')+'</a>';
 }
 const videoId=x=>x.yt||x.id;
 const thumb=x=>'https://i.ytimg.com/vi/'+videoId(x)+'/hqdefault.jpg';
@@ -443,10 +470,27 @@ function watchButton(x){
 // Each entry is a separate publisher upload. The first choice always stays Telugu.
 // Badges describe the uploader's listing. YouTube controls actual playback quality.
 const uploadLabels = {
+ "Seg-m3uUqnk":"4K",
+ "3XrcpaEUVfA":"Full HD",
+ "Whux1mcDjHA":"HD",
+ "sY8N_pS-pUU":"Full HD",
+ "gvfI669RwAg":"4K",
+ "_OAZD9kh_TM":"Full HD",
  '1DIrsAOkx1c':'4K', 'qIYziJAhgP0':'4K', 'vGPfZu7SD-4':'4K',
  'ij5_LLl3WLw':'4K', 'n9UxHQ1unn8':'4K', 'eyIne1jlDhw':'Full HD', 'OYyZUpAqAIs':'HD'
 };
 const otherUploads = {
+ "yY61AftDKcI":[["Seg-m3uUqnk","Mango Telugu Cinema","Telugu"],["Kj-F4wVyL8s","Goldmines","Hindi"]],
+ "3XrcpaEUVfA":[["zuW2k1RoP20","NiharikaMovies","Telugu"],["Qa2qC6Qz1_M","Zee Movies Hindi","Hindi"],["phN-6hWU35M","Shemaroo","Hindi"]],
+ "BFtJ11Ud8Kk":[["lwTPTw13yi4","Shemaroo Movies","Hindi"]],
+ "fqR7JtHv6KI":[["F40juk1lX5E","Aditya Cinemalu","Telugu"]],
+ "k8i6snrlcu4":[["Whux1mcDjHA","AR Entertainments Movies","Telugu"]],
+ "yQ5ZGgro23s":[["0I26IxQ0QEs","Sri Balaji Full Movies","Telugu"]],
+ "JGBtLizULz0":[["sY8N_pS-pUU","Ganesh Videos","Telugu"]],
+ "gvfI669RwAg":[["FSwCiguOLsw","Telugu Filmnagar","Telugu"],["bGPZy56q1no","RKD Studios","Hindi"],["2L7H-EgR3zc","RKD Filmplex","Hindi"]],
+ "6BwQeXSQpbU":[["GROKNJIKCDg","Sri Balaji Full Movies","Telugu"]],
+ "WeU2VebnTk0":[["a4VCnS-WY_A","Shemaroo Movies","Hindi"]],
+ "8_nUQEMjFY0":[["yAhpn30WpLI","RKD Studios","Hindi"]],
  '1DIrsAOkx1c':[
   ['G7haVu5g-Qw','Geetha Arts','Telugu'],
   ['n9UxHQ1unn8','Goldmines Dishoom','Hindi']
@@ -479,11 +523,25 @@ function remember(){
  else progress[playingKey]={time,duration,updated:Date.now(),id:choices[activeUpload]?.[0]};
  writeLocal('tf-progress',progress);
 }
+const failedUploads=new Set();
+function tryBackup(code){
+ const lang=choices[activeUpload][2];
+ failedUploads.add(activeUpload);
+ const next=choices.findIndex((c,i)=>c[2]===lang&&!failedUploads.has(i));
+ if(next>=0&&[100,101,150].includes(code)){
+  selectUpload(next,false,true);
+ }else{
+  $('#channel').textContent='Try opening on YouTube ↗';
+  $('#sourceHint').textContent='Playback failed here. Open on YouTube or choose another upload.';
+  $('#seekButtons').hidden=true;
+ }
+}
 function connectPlayer(){
  if(!player.open||!window.YT?.Player||ytClient)return;
  const frame=playerFrame;
  const client=new YT.Player(frame,{events:{
   onReady:e=>{if(playerFrame===frame&&player.open){readyVideo=true;$('#seekButtons').hidden=false}},
+  onError:e=>{if(playerFrame===frame&&player.open)tryBackup(e.data)},
   onStateChange:e=>{if(playerFrame!==frame)return;if(e.data===2||e.data===0)remember()}
  }});
  ytClient=client;
@@ -548,7 +606,8 @@ function menuOpen(open,focus=false){
   else toggleSources.focus({preventScroll:true});
  }
 }
-function selectUpload(index,force=false){
+function selectUpload(index,force=false,backup=false){
+ if(!backup)failedUploads.clear();
  const choice=choices[index];
  if(!choice)return;
  if(activeUpload===index&&!force){menuOpen(false,true);return}
@@ -556,7 +615,7 @@ function selectUpload(index,force=false){
  activeUpload=index;
  const [id,channel,lang]=choice;
  renderAudio(lang);
- $('#channel').textContent=lang+' · '+channel;
+ $('#channel').textContent=(backup?'Backup · ':'')+lang+' · '+channel;
  $('#channel').title=channel;
  $('#sourceCount').textContent=choices.length;
  $('#sourceList').innerHTML=choices.map(([vid,name,audio],i)=>{
@@ -601,7 +660,7 @@ player.onclose=()=>{
  menuOpen(false);
  remember();resetFrame();playingKey='';pendingTime=0;
  externalVideo.removeAttribute('href');
- choices=[];activeUpload=-1;
+ failedUploads.clear();choices=[];activeUpload=-1;
  if(!main.hidden&&$('.hero'))home();
 };
 function play(x){
@@ -627,6 +686,7 @@ const image=x=>x.poster?art(x.poster):x.video?thumb(x):'';
 const year=x=>x.date?.slice(0,4);
 const rating=x=>+x.rating>0?Number(x.rating).toFixed(1):'';
 const external=(href,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'" class="btn">'+esc(label)+' '+icon('external')+'</a>';
+const freeServices=x=>[...new Set([...(x.providers?.free||[]),...(x.providers?.ads||[])])];
 const link=x=>'#title/'+x.key;
 const meta=x=>'<div class="meta">'+[rating(x)?'<span class="rating">★ '+rating(x)+'</span>':'',...[year(x),x.type==='tv'?'Series':'Movie',x.runtime?Math.floor(x.runtime/60)+'h '+x.runtime%60+'m':'',x.video&&!x.yt?'Telugu dub':language(x)].filter(Boolean).map(z=>'<span>'+esc(z)+'</span>')].join('')+'</div>';
 const round=(label,action,ic)=>'<button class="round" aria-label="'+esc(label)+'" data-act="'+action+'">'+icon(ic)+'</button>';
@@ -637,7 +697,7 @@ function saveButton(x,small=false){
 function card(x) {
  const badge=x.video?'':x.provider?'<span class="badge">'+x.provider[0]+' ↗</span>':rating(x)?'<span class="badge"><i>★</i>'+rating(x)+'</span>':'';
  const action=x.video?'<div class="quick">'+watchButton(x)+'</div>':'';
- const sub=x.video?x.source:[year(x),language(x),x.type==='tv'?'Series':x.provider?'Provider ↗':'Info only'].filter(Boolean).join(' · ');
+ const sub=page==='providers'?freeServices(x).join(' · '):x.video?x.source:[year(x),language(x),x.type==='tv'?'Series':x.provider?'Provider ↗':freeServices(x).length?'Free listings ↗':'Info only'].filter(Boolean).join(' · ');
  return '<article class="card"><a href="'+link(x)+'" aria-label="'+esc(x.title)+'"><div class="pic"><strong aria-hidden="true">'+esc(x.title)+'</strong>'+
  (image(x)?'<img src="'+image(x)+'" loading="lazy" alt="">':'')+badge+'</div><h3>'+esc(x.title)+'</h3><p class="sub">'+esc(sub)+'</p></a>'+action+saveButton(x,true)+'</article>';
 }
@@ -654,6 +714,7 @@ function collection(k,x){
  case 'series':return x.type==='tv';
  case 'saved':return saved.has(x.key);
  case 'watch':return x.video;
+ case 'providers':return freeServices(x).length>0;
  case 'free':return x.video&&!x.yt;
  case 'telugu':return x.language==='te'&&x.type==='movie';
  case 'shows':return x.language==='te'&&x.type==='tv';
@@ -677,7 +738,7 @@ Object.assign(paths,{
  pause:'M8 5V19M16 5V19',trend:'M3 17 10 10 14 14 21 6M15 6H21V12',
  calendar:'M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7',clock:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 15'
 });
-Object.assign(headings,{discover:'Discover',anime:'Anime',saved:'Library',series:'TV shows',recent:'Recently released',rated:'Top rated',multi:'Multiple audio languages',resume:'Continue watching',tvpopular:'Trending TV',action:'Action',comedy:'Comedy',scifi:'Science fiction',horror:'Horror'});
+Object.assign(headings,{providers:'Free & ad-supported in India',discover:'Discover',anime:'Anime',saved:'Library',series:'TV shows',recent:'Recently released',rated:'Top rated',multi:'Multiple audio languages',resume:'Continue watching',tvpopular:'Trending TV',action:'Action',comedy:'Comedy',scifi:'Science fiction',horror:'Horror'});
 $('nav').innerHTML=['home','discover','movies','series','anime','saved'].map(k=>'<a href="#'+k+'">'+icon(k)+'<span>'+headings[k]+'</span></a>').join('');
 $('#tools').innerHTML='<button aria-label="Search" id="find">'+icon('search')+'</button><a href="#recent" aria-label="New releases">'+icon('bell')+'</a><button id="settings" aria-label="Settings">'+icon('settings')+'</button>';
 let paused=readLocal('tf-paused',matchMedia('(prefers-reduced-motion: reduce)').matches),timer;
@@ -711,13 +772,14 @@ function hero(){
 }
 const categories={'action':'Action','comedy':'Comedy','scifi':'Science Fiction','horror':'Horror'};
 function sortCollection(k,items){
+ if(k==='providers')items.sort((a,b)=>Number(!!b.provider)-Number(!!a.provider)||Number(b.type==='movie')-Number(a.type==='movie')||Number(b.language==='te')-Number(a.language==='te'));
  if(k==='rated')items.sort((a,b)=>b.rating-a.rating);
  if(k==='recent')items.sort((a,b)=>b.date.localeCompare(a.date));
  if(k==='resume')items.sort((a,b)=>progress[b.key].updated-progress[a.key].updated);
  return items;
 }
 function home(){
- const rows=[['resume','Continue watching'],['watch','Watch Telugu movies'],['trending','Trending this week'],['tvpopular','Trending TV'],['multi','Telugu & Hindi'],['rated','Top rated'],['recent','Recently released'],['free','Telugu dubs'],['telugu','Explore Telugu movies'],['shows','Telugu series'],['anime','Anime'],['scifi','Science fiction'],['comedy','Comedy'],['horror','Horror']];
+ const rows=[['resume','Continue watching'],['watch','Free Telugu movies'],['providers','Free with providers'],['trending','Trending this week'],['tvpopular','Trending TV'],['multi','Telugu & Hindi'],['rated','Top rated'],['recent','Recently released'],['free','Telugu dubs'],['telugu','Explore Telugu movies'],['shows','Telugu series'],['anime','Anime'],['scifi','Science fiction'],['comedy','Comedy'],['horror','Horror']];
  main.innerHTML='<section class="hero" aria-label="Featured films"></section><div class="wrap">'+rows.map(([k,label],i)=>(i===7?'<section class="shelf"><h2>Browse by genre</h2><div class="genreJump">'+Object.keys(categories).map(k=>'<a href="#'+k+'">'+headings[k]+'</a>').join('')+'</div></section>':'')+shelf(k,label)).join('')+'</div>';
  hero();
  document.querySelectorAll('.rail').forEach(rail=>{
@@ -728,14 +790,21 @@ function home(){
 }
 
 const select=(id,caption,values)=>'<select id="'+id+'" aria-label="'+caption+'">'+values.map(([v,label])=>'<option value="'+esc(v)+'">'+esc(label)+'</option>').join('')+'</select>';
+function watchLinks(){
+ if(!['watch','providers','discover','multi'].includes(page))return '';
+ const tabs=[['watch','Free movies'],['multi','Telugu + Hindi'],['providers','Free providers']];
+ return '<div class="watchLinks">'+tabs.map(([id,name])=>'<a href="#'+id+'" '+(page===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>'+
+  (page==='providers'?'<p class="guide">JustWatch lists these titles as free or ad-supported in India. Check the service for current access, languages and free episodes. <a href="https://www.zee5.com/free5" target="_blank" rel="noopener noreferrer">Explore ZEE5 FREE5 ↗</a></p>':'');
+}
 function browse(){
  const uniq=values=>[...new Set(values.filter(Boolean))].sort();
  const base=all.filter(x=>collection(page,x));
  const langs=uniq(base.map(x=>x.language)).map(code=>[code,language({language:code})+' originals']).sort((a,b)=>a[1].localeCompare(b[1]));
  const tags=uniq(base.flatMap(x=>x.genres));
  const options=[['','All languages'],['dub','Telugu dubs'],['te','Telugu originals'],...langs.filter(([k])=>k!=='te')].filter(([k])=>!k||k==='dub'&&base.some(x=>x.video&&!x.yt)||base.some(x=>x.language===k));
- main.innerHTML='<div class="wrap catalog"><h1 id="heading"></h1><div class="filters">'+
- (['home','discover','explore','saved','trending','anime'].includes(page)?select('kind','Format',[['','Movies & series'],['movie','Movies'],['tv','Series']]):'')+
+ main.innerHTML='<div class="wrap catalog"><h1 id="heading"></h1>'+watchLinks()+'<div class="filters">'+
+ (page==='providers'?select('service','Streaming service',[['','All services'],...uniq(base.flatMap(freeServices)).map(s=>[s,s])]):'')+
+ (['home','providers','discover','explore','saved','trending','anime'].includes(page)?select('kind','Format',[['','Movies & series'],['movie','Movies'],['tv','Series']]):'')+
  (options.length>2?select('language','Language',options):'')+
  (page==='discover'?select('sourceFilter','Source',[['','All titles'],['video','Full movies'],['multi','Telugu + Hindi'],['provider','Streaming links']])+
  select('decade','Decade',[['','Any decade'],...uniq(base.map(x=>year(x)?.slice(0,3))).reverse().map(y=>[y,y+'0s'])])+
@@ -753,6 +822,8 @@ function filter(){
  $('#heading').textContent=page==='home'?'Search results':page==='watch'?'Watch full movies':headings[page];
  current=all.filter(x=>collection(page,x)&&(!kind||x.type===kind)&&(!lang||(lang==='dub'?x.video&&!x.yt:lang===x.language))&&(!genre||x.genres.includes(genre))&&(!q||x.search.includes(q)));
  const source=$('#sourceFilter')?.value,decade=$('#decade')?.value,stars=$('#stars')?.value,length=$('#length')?.value;
+ const service=$('#service')?.value;
+ if(service)current=current.filter(x=>freeServices(x).includes(service));
  if(source)current=current.filter(x=>source==='multi'?collection('multi',x):!!x[source]);
  if(decade)current=current.filter(x=>year(x)?.startsWith(decade));
  if(stars)current=current.filter(x=>x.rating>=Number(stars));
@@ -781,15 +852,17 @@ function showTitle(x){
  document.title=x.title+' • TeluguFlix';
  const groups={flatrate:'Subscription',free:'Free',ads:'With ads',rent:'Rent',buy:'Buy'};
  const providers=Object.entries(x.providers||{}).filter(([k,v])=>groups[k]&&v.length).map(([k,v])=>'<p><b>'+groups[k]+'</b> · '+esc(v.join(', '))+'</p>').join('');
- const watch=x.video?'<h3>Telugu audio · '+esc(x.source)+'</h3><p class="muted">The distributor lists this upload in Telugu. Availability depends on YouTube and your location.</p>'+(directOnly(x)?'<p>The owner allows playback on YouTube only.</p>':external('https://www.youtube.com/watch?v='+videoId(x),'Open on YouTube')):
- '<h3>Where to watch in India</h3><p>'+(x.type==='movie'&&x.id===1505644?'Opens on Netflix India. A subscription is required. Choose Telugu, Hindi, Tamil, Kannada or Malayalam in the Netflix player.':x.provider?'Opens on '+x.provider[0]+'. A subscription may be required.':'This title has no in-site stream. Check the official provider for playback.')+'</p>'+providers+'<p class="muted">'+(x.language==='te'?'TMDB lists Telugu as the original language.':'Telugu dubbing is unconfirmed.')+' Check audio tracks and availability on the provider’s page.</p>'+external(url(x)+'/watch?locale=IN',providers?'See options on TMDB':'Check providers on TMDB')+'<p class="muted">Streaming data by JustWatch</p>';
+ const services=freeServices(x);
+ const guide=services.length?'<p class="guide"><b>Free or with ads in India</b> · '+esc(services.join(', '))+'</p><p class="muted">Check the provider for current access and audio. Some episodes may require a subscription.</p>':'';
+ const watch=x.video?'<h3>Telugu audio · '+esc(x.source)+'</h3><p class="muted">The distributor lists this upload in Telugu. Availability depends on YouTube and your location.</p>'+(directOnly(x)?'<p>The owner allows playback on YouTube only.</p>':external('https://www.youtube.com/watch?v='+videoId(x),'Open on YouTube'))+(x.provider?external(x.provider[1],'Watch on '+x.provider[0]):'')+guide:
+ '<h3>Where to watch in India</h3><p>'+(x.type==='movie'&&x.id===1505644?'Opens on Netflix India. A subscription is required. Choose Telugu, Hindi, Tamil, Kannada or Malayalam in the Netflix player.':x.provider&&services.length?'Open '+x.provider[0]+(x.provider[2]?' for the '+x.provider[2]+' edition':'')+' and look for Watch for free. Availability depends on your region and account.':x.provider?'Opens on '+x.provider[0]+'. A subscription may be required.':'This title has no in-site stream. Check the official provider for playback.')+'</p>'+providers+'<p class="muted">'+(x.language==='te'?'TMDB lists Telugu as the original language.':'Telugu dubbing is unconfirmed.')+' Check audio tracks and availability on the provider’s page.</p>'+external(url(x)+'/watch?locale=IN',providers?'See options on TMDB':'Check providers on TMDB')+'<p class="muted">Streaming data by JustWatch</p>';
  detail.innerHTML='<div class="wrap"><a class="back" href="#'+page+'">'+icon('prev')+' Back to '+esc(headings[page])+'</a><div class="stack">'+
  (image(x)?'<div class="cover '+(x.video&&!x.yt?'video':'')+'"><img src="'+(x.video&&!x.yt?image(x):art(x.poster,'w500'))+'" alt=""></div>':'')+
  '<section class="info"><div class="label">'+(x.video?'Official YouTube upload':x.type==='tv'?'TV series':'Movie')+'</div><h1>'+esc(x.title)+'</h1>'+meta(x)+
  (x.genres.length?'<div class="tags">'+x.genres.map(g=>'<span>'+esc(g)+'</span>').join('')+'</div>':'')+
  '<p>'+esc(x.overview||(x.video?'Watch this Telugu movie from '+x.source+'.':'No synopsis available.'))+'</p><div class="actions">'+
- (x.video?watchButton(x):x.provider?providerButton(x):x.type==='tv'?'<button class="btn primary" data-act="episodes">Episodes</button>':'<a class="btn primary" href="'+url(x)+'/watch?locale=IN" target="_blank" rel="noopener noreferrer">'+icon('external')+' Where to watch</a>')+
- trailerButton(x)+saveButton(x)+'</div>'+(x.cast?.length?'<p class="muted">Cast · '+esc(x.cast.join(', '))+'</p>':'')+'<div class="box">'+watch+'</div></section></div><section class="episodes" hidden></section></div>';
+ (x.video?watchButton(x):x.provider?providerButton(x):x.type==='tv'?'<button class="btn primary" data-act="episodes">Episodes</button>':'<a class="btn primary" href="'+url(x)+'/watch?locale=IN" target="_blank" rel="noopener noreferrer">'+icon('external')+(services.length?' Free options on TMDB':' Where to watch')+'</a>')+
+ trailerButton(x)+saveButton(x)+'</div>'+(x.cast?.length?'<p class="muted">Cast · '+esc(x.cast.join(', '))+'</p>':'')+'<div class="box">'+watch+(x.type==='movie'&&!x.video?'<p class="guide"><a href="#watch">Browse free full movies →</a></p>':'')+'</div></section></div><section class="episodes" hidden></section></div>';
  if(x.type==='tv') seasons(x);
  $('.back').onclick=e=>{if(fromList){e.preventDefault();history.back()}};
  scrollTo(0,0);
