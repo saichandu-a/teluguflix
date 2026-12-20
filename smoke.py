@@ -28,6 +28,20 @@ def smoke(browser, w, h):
     def check_width():
         assert t.evaluate('document.documentElement.scrollWidth <= innerWidth'), t.url
     check_width()
+    t.locator('.hero [data-play]').click()
+    assert '/embed/1DIrsAOkx1c?' in t.locator('#player iframe').get_attribute('src')
+    t.locator('#player button').click()
+    t.wait_for_function("!document.querySelector('iframe').hasAttribute('src')")
+    t.locator('nav a[href="#watch"]').click()
+    t.wait_for_selector('.grid .quick')
+    assert t.locator('.grid .quick').count() == 21
+    assert t.locator('.grid [data-play]').count() == 20
+    check_width()
+    t.locator('.grid [data-play="movie-148265"]').click()
+    assert t.locator('#player a').get_attribute('href').endswith('qIYziJAhgP0')
+    t.locator('#player button').click()
+    t.locator('nav a[href="#home"]').click()
+    t.wait_for_selector('.hero')
     t.locator('.dot').nth(1).click()
     title = t.locator('h1').inner_text()
     t.locator('.copy [data-save]').click()
@@ -43,7 +57,7 @@ def smoke(browser, w, h):
     t.locator(f'.grid a[href="#title/movie-{movie["id"]}"]').click()
     t.wait_for_selector('.info')
     check_width()
-    assert t.locator('.box a').get_attribute('href').endswith(f'/movie/{movie["id"]}/watch?locale=IN')
+    assert t.locator('.box a').get_attribute('href').endswith(f'/movie/{movie["id"]}/watch?locale=IN') or t.locator('.info [data-play]').count() == 1
     t.locator('.back').click()
     t.wait_for_selector('.grid')
     assert t.input_value('#search') == movie['original']
@@ -66,7 +80,7 @@ def smoke(browser, w, h):
     t.locator('.card a').first.click()
     assert t.locator('.info .primary').get_attribute('href') == 'https://www.youtube.com/watch?v=cl_CMV2MvF4'
     t.locator('.back').click()
-    t.locator('.card a').nth(1).click()
+    t.locator('.card > a').nth(1).click()
     t.locator('.info [data-play]').click()
     assert t.locator('#player iframe').get_attribute('src').startswith('https://www.youtube-nocookie.com/embed/F-qVFqj1lq0?')
     assert t.locator('#player a').get_attribute('href').endswith('F-qVFqj1lq0')

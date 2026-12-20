@@ -6,7 +6,7 @@ A Telugu-first movie and series guide on GitHub Pages. Search in English or by a
 
 ## Sources and availability
 
-* The 11 original YouTube entries retain their distributor-listed Telugu audio and official video IDs. Playback and regional availability are controlled by YouTube and the uploader.
+* The Watch tab brings together 10 Telugu films matched by TMDB movie ID and 11 Telugu-dubbed uploads. Use Watch now for the embedded player or open the official YouTube link. The original YouTube entries retain their distributor-listed Telugu audio and official video IDs. Playback and regional availability are controlled by YouTube and the uploader.
 * TMDB original language describes the production. It does not confirm any particular provider's audio tracks. Provider listings for India come from JustWatch via TMDB. The link on each title opens the official availability guide. Season counts come from TMDB. For seasons without episode names, numbered links lead to individual TMDB records.
 * This product uses the TMDB API but is not endorsed or certified by TMDB.
 
