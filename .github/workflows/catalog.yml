@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/catalog.yml'
+      - 'index.html'
   schedule:
     - cron: '30 1 * * *'
 permissions:
@@ -25,13 +26,30 @@ jobs:
           if not key: raise SystemExit('Missing TMDB_API_KEY')
           items={}
           for kind in ('movie','tv'):
-              for page in range(1,11):
+              for page in range(1,26):
                   url='https://api.themoviedb.org/3/discover/'+kind+'?'+urllib.parse.urlencode({'api_key':key,'page':page,'sort_by':'popularity.desc'})
                   try:
                       with urllib.request.urlopen(url,timeout=30) as r: data=json.load(r)
                   except Exception: raise SystemExit('TMDB request failed')
                   for x in data['results']:
                       items[kind+str(x['id'])]={'id':x['id'],'type':kind,'title':x.get('title',x.get('name')),'poster':x.get('poster_path'),'overview':x.get('overview'),'rating':x.get('vote_average'),'language':x.get('original_language'),'date':x.get('release_date',x.get('first_air_date'))}
+          def get(path,params={}):
+              url='https://api.themoviedb.org/3/'+path+'?'+urllib.parse.urlencode(dict(params,api_key=key))
+              try:
+                  with urllib.request.urlopen(url,timeout=20) as r: return json.load(r)
+              except Exception: return {}
+          for kind in ('movie','tv'):
+              for page in range(1,6):
+                  for x in get('discover/'+kind,{'with_original_language':'te','page':page}).get('results',[]):
+                      items[kind+str(x['id'])]={'id':x['id'],'type':kind,'title':x.get('title',x.get('name')),'poster':x.get('poster_path'),'overview':x.get('overview'),'rating':x.get('vote_average'),'language':x.get('original_language'),'date':x.get('release_date',x.get('first_air_date'))}
+          for x in [v for v in items.values() if v['type']=='tv'][:30]:
+              info=get('tv/'+str(x['id']))
+              x['seasons']=[]
+              for season in info.get('seasons',[]):
+                  n=season['season_number']
+                  if n==0: continue
+                  episodes=get('tv/'+str(x['id'])+'/season/'+str(n)).get('episodes',[]) if len(x['seasons'])<5 else []
+                  x['seasons'].append({'number':n,'name':season['name'],'episodes':[{'number':e['episode_number'],'name':e['name']} for e in episodes]})
           with open('tmdb-catalog.json','w') as f: json.dump(list(items.values()),f,ensure_ascii=False)
           PY
       - name: Save public metadata
