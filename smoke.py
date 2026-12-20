@@ -30,7 +30,23 @@ def smoke(browser, w, h):
     check_width()
     t.locator('.hero [data-play]').click()
     assert '/embed/1DIrsAOkx1c?' in t.locator('#player iframe').get_attribute('src')
-    t.locator('#player button').click()
+    t.locator('#sourceToggle').click()
+    assert t.locator('#sourceList button').count() == 3
+    assert t.locator('.upload[aria-pressed=true]').count() == 1
+    assert t.locator('#sourceMenu').evaluate('(el)=>el.getBoundingClientRect().right<=innerWidth && el.getBoundingClientRect().bottom<=innerHeight && el.scrollWidth<=el.clientWidth')
+    t.locator('[data-upload="1"]').click()
+    assert '/embed/G7haVu5g-Qw?' in t.locator('#player iframe').get_attribute('src')
+    assert t.locator('#openVideo').get_attribute('href').endswith('G7haVu5g-Qw')
+    assert t.locator('#sourceMenu').is_hidden()
+    t.locator('#sourceToggle').click()
+    t.locator('[data-upload="2"]').click()
+    assert 'Hindi' in t.locator('#channel').inner_text()
+    t.locator('#retryMovie').click()
+    assert '/embed/n9UxHQ1unn8?' in t.locator('#player iframe').get_attribute('src')
+    t.locator('#sourceToggle').click()
+    t.keyboard.press('Escape')
+    assert t.locator('#sourceMenu').is_hidden() and t.locator('#player').is_visible()
+    t.locator('#closeMovie').click()
     t.wait_for_function("!document.querySelector('iframe').hasAttribute('src')")
     t.locator('nav a[href="#watch"]').click()
     t.wait_for_selector('.grid .quick')
@@ -39,7 +55,7 @@ def smoke(browser, w, h):
     check_width()
     t.locator('.grid [data-play="movie-148265"]').click()
     assert t.locator('#player a').get_attribute('href').endswith('qIYziJAhgP0')
-    t.locator('#player button').click()
+    t.locator('#closeMovie').click()
     t.locator('nav a[href="#home"]').click()
     t.wait_for_selector('.hero')
     t.locator('.dot').nth(1).click()
@@ -84,7 +100,9 @@ def smoke(browser, w, h):
     t.locator('.info [data-play]').click()
     assert t.locator('#player iframe').get_attribute('src').startswith('https://www.youtube-nocookie.com/embed/F-qVFqj1lq0?')
     assert t.locator('#player a').get_attribute('href').endswith('F-qVFqj1lq0')
-    t.locator('#player button').click()
+    t.locator('#sourceToggle').click()
+    assert t.locator('#sourceList button').count() == 1
+    t.locator('#closeMovie').click()
     t.wait_for_function("!document.querySelector('iframe').hasAttribute('src')")
     assert not errors, errors
     t.close()
@@ -93,7 +111,7 @@ def smoke(browser, w, h):
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
-    for size in [(1366, 850), (390, 844), (320, 640), (768, 1024)]:
+    for size in [(1366, 850), (390, 844), (320, 640), (768, 1024), (844, 390)]:
         smoke(browser, *size)
     browser.close()
 server.shutdown()

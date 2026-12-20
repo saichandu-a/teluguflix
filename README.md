@@ -10,6 +10,12 @@ A Telugu-first movie and series guide on GitHub Pages. Search in English or by a
 * TMDB original language describes the production. It does not confirm any particular provider's audio tracks. Provider listings for India come from JustWatch via TMDB. The link on each title opens the official availability guide. Season counts come from TMDB. For seasons without episode names, numbered links lead to individual TMDB records.
 * This product uses the TMDB API but is not endorsed or certified by TMDB.
 
+## Playback sources
+
+Open Watch, select Watch now, then choose Sources. The check mark shows the current upload. A new upload starts from the beginning and updates the external YouTube link. The default language is Telugu. Each quality badge describes the published upload. The embedded YouTube player determines playback resolution. Use Retry to reload the current source.
+
+The otherUploads mapping uses the primary YouTube ID as the key. Only add authorized full-length uploads for the same film. Each entry lists a YouTube ID, publisher and audio language. Verify editions and language before adding a source.
+
 ## Maintenance
 
 Serve the repository with `python -m http.server 8000`. For local browser checks install Playwright for Python and Chrome, then run `python smoke.py`. The smoke test blocks external media requests.

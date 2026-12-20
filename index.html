@@ -53,6 +53,53 @@ header{backdrop-filter:none}footer{padding-bottom:calc(90px + env(safe-area-inse
 #player button{flex:none}
 @media(min-width:761px) and (max-width:960px){nav{gap:14px;font-size:13px}header{gap:2vw}.search{width:19vw}}
 @media(max-width:600px){.quick .btn{font-size:12px;gap:4px;padding:5px}.actions{flex-wrap:wrap}.actions .btn{white-space:normal;text-align:center}dialog{padding:12px}}
+#player{padding:0;overflow:auto;background:#090a0f;border:1px solid #ffffff25;max-height:96dvh;overscroll-behavior:contain;width:min(980px,96vw);border-radius:16px}
+#player::backdrop{background:#000e}
+#player iframe{display:block;background:#000;max-height:calc(96dvh - 140px)}
+.playerBar,.playerFoot,#sourceToggle,.upload,#retryMovie{display:flex;align-items:center;gap:10px}
+.playerBar{padding:12px 16px;min-height:68px}
+#closeMovie{background:transparent;border-color:transparent}
+#closeMovie:hover,#retryMovie:hover{background:#ffffff18}
+.movieName{min-width:0;flex:1}
+#playing,#channel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#playing{font-size:20px;letter-spacing:-.03em}
+#channel{color:#b1b2bb;font-size:13px;margin-top:2px}
+#sourceToggle{padding:9px 12px;min-height:42px;background:#ffffff0e;border:1px solid #ffffff24;border-radius:12px;font-size:14px;font-weight:650;gap:7px}
+#sourceToggle:hover,#sourceToggle[aria-expanded=true]{background:#ffffff1c}
+#sourceToggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#sourceCount{display:grid;place-items:center;min-width:19px;height:19px;background:#ffffff20;border-radius:6px;font-size:12px}
+#sourceMenu{position:absolute;z-index:2;right:14px;top:64px;width:min(334px,calc(100% - 28px));max-height:calc(100% - 78px);overflow:auto;padding:12px 8px;background:#101116fa;border:1px solid #ffffff20;border-radius:16px;box-shadow:0 18px 60px #000b;overscroll-behavior:contain;scrollbar-width:thin}
+#sourceMenu h3{font-size:12px;color:#adaeb9;margin:4px 12px 8px;font-weight:600}
+.upload{padding:12px;width:100%;justify-content:space-between;border-radius:10px;text-align:left;line-height:1.32;font-size:16px}
+.upload strong{font-weight:600}
+.upload small{display:inline-block;font-weight:650;font-size:11px;vertical-align:2px;margin-left:7px;padding:2px 5px;border-radius:5px;background:#ffffff1a;color:#cfcfd5}
+.uploadNote{display:block;margin-top:4px;font-size:13px;color:#a6a8b2}
+.upload:hover,.upload:focus-visible{background:#ffffff0f}
+.upload[aria-pressed=true]{background:#ff99350d}
+.upload[aria-pressed=true] .uploadNote,.upload svg{color:#ffa457}
+#player #sourceHint{font-size:12px;color:#aaadb9;margin:8px 10px 2px;border-top:1px solid var(--line);padding-top:10px}
+.playerFoot{justify-content:space-between;padding:10px 16px;min-height:62px}
+#player #openVideo,#retryMovie{margin:0;font-size:14px;padding:10px 12px;line-height:1.4;border-radius:9px;min-height:40px}
+#retryMovie{color:#d1d3db}
+@media(max-width:600px){
+ #player{width:100%;max-width:100%;border-radius:0;border:0;height:100dvh;max-height:100dvh}
+ #player[open]{display:flex;flex-direction:column;justify-content:space-between}
+ #player iframe{margin:auto 0;min-height:200px;flex:none}
+ .playerBar{padding:calc(10px + env(safe-area-inset-top)) 10px 10px 4px;gap:5px}
+ .playerFoot{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+ #playing{font-size:17px}#channel{font-size:12px}
+ #sourceToggle{gap:4px;padding:8px;font-size:13px}
+ #sourceMenu{top:calc(66px + env(safe-area-inset-top));right:10px;width:min(328px,calc(100% - 20px));max-height:calc(100% - 92px - env(safe-area-inset-top))}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #player{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left))}
+ #player[open]{display:grid;grid-template-rows:54px 1fr;grid-template-columns:1fr auto}
+ #player iframe{grid-area:2/1/3/3;min-height:0;max-height:none;aspect-ratio:auto;height:calc(100dvh - 54px)}
+ .playerBar,.playerFoot{min-height:0;padding:4px;gap:6px}
+ .playerBar{min-width:0}#playing{font-size:16px}#channel{font-size:12px}
+ #sourceMenu{top:52px;right:max(10px,env(safe-area-inset-right));max-height:calc(100dvh - 60px)}
+ #sourceToggle,#player #openVideo,#retryMovie{font-size:12px;padding:7px}
+}
 </style>
 </head>
 <body>
@@ -65,9 +112,27 @@ header{backdrop-filter:none}footer{padding-bottom:calc(90px + env(safe-area-inse
 <main id="main"></main>
 <footer>TeluguFlix · Independent movie and series guide for India. Video availability and audio tracks depend on the uploader and your region.<br>
 This product uses the <a href="https://www.themoviedb.org/">TMDB</a> API but is not endorsed or certified by TMDB. Streaming availability via <a href="https://www.justwatch.com/in">JustWatch</a>.</footer>
-<dialog id="player" aria-labelledby="playing"><div class="rowhead"><h2 id="playing"></h2><button class="round" aria-label="Close player"></button></div>
-<iframe title="Official YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<p class="muted">If the video won’t start, tap the player or open the official upload on YouTube.</p><a target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></dialog>
+<dialog id="player" aria-labelledby="playing">
+ <div class="playerBar">
+  <button id="closeMovie" class="round" aria-label="Close player" autofocus></button>
+  <div class="movieName"><h2 id="playing"></h2><span id="channel" aria-live="polite"></span></div>
+  <button type="button" id="sourceToggle" aria-label="Playback sources" aria-expanded="false" aria-controls="sourceMenu">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="3"/><rect x="2" y="13" width="20" height="8" rx="3"/><path d="M6 7h2M6 17h2"/></svg>
+   Sources <span id="sourceCount"></span>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+  </button>
+ </div>
+ <section id="sourceMenu" aria-label="Playback sources" hidden>
+  <h3>Choose a source</h3>
+  <div id="sourceList"></div>
+  <p id="sourceHint"></p>
+ </section>
+ <iframe title="Official YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ <div class="playerFoot">
+  <button type="button" id="retryMovie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.4 7"/></svg> Retry</button>
+  <a id="openVideo" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+ </div>
+</dialog>
 <script>
 'use strict';
 const catalog=[
@@ -110,8 +175,8 @@ const headings = {home:'Home',watch:'Watch',movies:'Movies',series:'Series',save
 const main=$('#main'), search=$('#search'), player=$('#player');
 $('nav').innerHTML = ['home','watch','movies','series','saved'].map(k=>'<a href="#'+k+'">'+icon(k==='watch'?'play':k)+headings[k]+'</a>').join('');
 $('.search').insertAdjacentHTML('afterbegin',icon('search'));
-$('#player button').innerHTML=icon('close');
-$('#player button').onclick=()=>player.close();
+$('#closeMovie').innerHTML=icon('prev');
+$('#closeMovie').onclick=()=>player.close();
 // Keep verified full movies available between daily discovery refreshes.
 const library = [
  {
@@ -269,19 +334,101 @@ function providerButton(x){
 }
 const videoId=x=>x.yt||x.id;
 const thumb=x=>'https://i.ytimg.com/vi/'+videoId(x)+'/hqdefault.jpg';
-player.onclose=()=>$('#player iframe').removeAttribute('src');
+
 // Ultra Telugu disables embeds for Bark Ranger. Keep its official watch URL.
 const directOnly = x => x.id==='cl_CMV2MvF4';
 function watchButton(x){
  if(directOnly(x))return '<a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+videoId(x)+'">'+icon('external')+' Watch on YouTube</a>';
  return '<button class="btn primary" data-play="'+x.key+'">'+icon('play')+' Watch now</button>';
 }
+// Each entry is a separate publisher upload. The first choice always stays Telugu.
+// Badges describe the uploader's listing. YouTube controls actual playback quality.
+const uploadLabels = {
+ '1DIrsAOkx1c':'4K', 'qIYziJAhgP0':'4K', 'vGPfZu7SD-4':'4K',
+ 'ij5_LLl3WLw':'4K', 'n9UxHQ1unn8':'4K', 'eyIne1jlDhw':'Full HD', 'OYyZUpAqAIs':'HD'
+};
+const otherUploads = {
+ '1DIrsAOkx1c':[
+  ['G7haVu5g-Qw','Geetha Arts','Telugu'],
+  ['n9UxHQ1unn8','Goldmines Dishoom','Hindi']
+ ],
+ 'qIYziJAhgP0':[['OMlG0mX3wZ8','PenFlix','Hindi']],
+ 'vGPfZu7SD-4':[['oYziuMU2Ubs','TeluguOne','Telugu']],
+ '2Rce8nglbuA':[['_354QlFAZgA','Annapurna Studios','Telugu']],
+ 'N1_1YpveFc0':[['qMtxsXJYSfg','Goldmines','Hindi']],
+ '0B23TbEEuJ0':[['VDo5Rp6aZBQ','Shalimar Telugu & Hindi Movies','Telugu']],
+ 'HglaqdI6dUQ':[['eyIne1jlDhw','Goldmines Dishoom','Hindi']],
+ 'ij5_LLl3WLw':[['OYyZUpAqAIs','Goldmines','Hindi']]
+};
+const toggleSources=$('#sourceToggle'),sourceMenu=$('#sourceMenu');
+const playerFrame=$('#player iframe'), externalVideo=$('#openVideo');
+let choices=[],activeUpload=-1;
+function menuOpen(open,focus=false){
+ sourceMenu.hidden=!open;
+ toggleSources.setAttribute('aria-expanded',String(open));
+ if(focus){
+  if(open)sourceMenu.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  else toggleSources.focus({preventScroll:true});
+ }
+}
+function selectUpload(index,force=false){
+ const choice=choices[index];
+ if(!choice)return;
+ if(activeUpload===index&&!force){menuOpen(false,true);return}
+ activeUpload=index;
+ const [id,channel,lang]=choice;
+ $('#channel').textContent=lang+' · '+channel;
+ $('#channel').title=channel;
+ $('#sourceCount').textContent=choices.length;
+ $('#sourceList').innerHTML=choices.map(([vid,name,audio],i)=>{
+  const quality=uploadLabels[vid];
+  const note=i===0?'Primary':audio==='Telugu'?'Alternate':'Dubbed';
+  return '<button class="upload" type="button" aria-pressed="'+(i===index)+'" data-upload="'+i+'"><span><strong>'+esc(name)+'</strong>'+
+   (quality?'<small>'+quality+' upload</small>':'')+
+   '<span class="uploadNote">'+audio+' · '+note+'</span></span>'+(i===index?icon('tick'):'')+'</button>';
+ }).join('');
+ $('#sourceHint').textContent=choices.length>1?'Changing the upload restarts the movie. Set playback quality in YouTube.':'One official upload available. Set playback quality in YouTube.';
+ externalVideo.href='https://www.youtube.com/watch?v='+id;
+ playerFrame.title=$('#playing').textContent+' · '+channel+' · '+lang;
+ playerFrame.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0&autoplay=1';
+ menuOpen(false,player.open);
+}
+toggleSources.onclick=()=>menuOpen(sourceMenu.hidden,true);
+$('#sourceList').onclick=e=>{
+ const button=e.target.closest('[data-upload]');
+ if(button)selectUpload(Number(button.dataset.upload));
+};
+$('#retryMovie').onclick=()=>selectUpload(activeUpload,true);
+player.addEventListener('click',e=>{
+ if(!sourceMenu.hidden&&!e.target.closest('#sourceMenu,#sourceToggle'))menuOpen(false);
+});
+player.addEventListener('cancel',e=>{
+ if(!sourceMenu.hidden){e.preventDefault();menuOpen(false,true)}
+});
+player.addEventListener('keydown',e=>{
+ if(sourceMenu.hidden)return;
+ if(e.key==='Escape'){e.preventDefault();menuOpen(false,true);return}
+ if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+ const rows=[...sourceMenu.querySelectorAll('button')];
+ const index=rows.indexOf(document.activeElement);
+ e.preventDefault();
+ rows[e.key==='Home'?0:e.key==='End'?rows.length-1:(index+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length].focus();
+});
+player.addEventListener('focusin',e=>{
+ if(!sourceMenu.hidden&&!e.target.closest('#sourceMenu,#sourceToggle'))menuOpen(false);
+});
+player.onclose=()=>{
+ menuOpen(false);
+ playerFrame.removeAttribute('src');
+ externalVideo.removeAttribute('href');
+ choices=[];activeUpload=-1;
+};
 function play(x){
- if(!x.video) return;
+ if(!x.video||directOnly(x))return;
  $('#playing').textContent=x.title;
- $('#player a').textContent='Open on YouTube ↗';
- $('#player iframe').src='https://www.youtube-nocookie.com/embed/'+videoId(x)+'?playsinline=1&rel=0&autoplay=1';
- $('#player a').href='https://www.youtube.com/watch?v='+videoId(x);
+ const id=videoId(x);
+ choices=[[id,x.source,'Telugu'],...(otherUploads[id]||[])];
+ selectUpload(0,true);
  player.showModal();
 }
 const key='teluguflix-saved';
