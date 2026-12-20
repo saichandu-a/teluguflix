@@ -64,9 +64,12 @@ def smoke(browser, w, h):
     t.select_option('#language', 'dub')
     assert t.locator('.card').count() == 11
     t.locator('.card a').first.click()
+    assert t.locator('.info .primary').get_attribute('href') == 'https://www.youtube.com/watch?v=cl_CMV2MvF4'
+    t.locator('.back').click()
+    t.locator('.card a').nth(1).click()
     t.locator('.info [data-play]').click()
-    assert t.locator('#player iframe').get_attribute('src').startswith('https://www.youtube-nocookie.com/embed/cl_CMV2MvF4?')
-    assert t.locator('#player a').get_attribute('href').endswith('cl_CMV2MvF4')
+    assert t.locator('#player iframe').get_attribute('src').startswith('https://www.youtube-nocookie.com/embed/F-qVFqj1lq0?')
+    assert t.locator('#player a').get_attribute('href').endswith('F-qVFqj1lq0')
     t.locator('#player button').click()
     t.wait_for_function("!document.querySelector('iframe').hasAttribute('src')")
     assert not errors, errors

@@ -103,6 +103,12 @@ $('.search').insertAdjacentHTML('afterbegin',icon('search'));
 $('#player button').innerHTML=icon('close');
 $('#player button').onclick=()=>player.close();
 player.onclose=()=>$('#player iframe').removeAttribute('src');
+// Ultra Telugu disables embeds for Bark Ranger. Keep its official watch URL.
+const directOnly = x => x.id==='cl_CMV2MvF4';
+function watchButton(x){
+ if(directOnly(x))return '<a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+x.id+'">'+icon('external')+' Watch on YouTube</a>';
+ return '<button class="btn primary" data-play="'+x.key+'">'+icon('play')+' Watch now</button>';
+}
 function play(x){
  if(!x.video) return;
  $('#playing').textContent=x.title;
@@ -156,7 +162,7 @@ function shelf(k,title){
 function hero(){
  const x=featured[slide], photo=x.video?image(x):art(x.backdrop,'w1280');
  const visual=photo?'<img fetchpriority="high" src="'+photo+'" alt="">':'<img class="blur" src="'+image(x)+'" alt=""><img class="portrait" src="'+art(x.poster,'w780')+'" alt="">';
- $('.hero').innerHTML='<div class="art">'+visual+'</div><div class="copy"><div class="label">'+(x.video?'Free in Telugu':'Telugu spotlight')+'</div><h1 class="'+(x.title.length<6?'short':'')+'">'+esc(x.title)+'</h1>'+meta(x)+'<p class="syn">'+esc(x.overview||x.genre+' · '+x.source)+'</p><div class="actions">'+(x.video?'<button class="btn primary" data-play="'+x.key+'">'+icon('play')+' Watch now</button>':'<a class="btn primary" href="'+link(x)+'">'+icon('info')+' View details</a>')+saveButton(x)+'</div></div><div class="pager">'+featured.map((m,i)=>'<button aria-label="Show '+esc(m.title)+'" aria-pressed="'+(i===slide)+'" class="dot '+(i===slide?'current':'')+'" data-slide="'+i+'"></button>').join('')+round('Previous feature','prev','prev')+round('Next feature','next','next')+'</div>';
+ $('.hero').innerHTML='<div class="art">'+visual+'</div><div class="copy"><div class="label">'+(x.video?'Free in Telugu':'Telugu spotlight')+'</div><h1 class="'+(x.title.length<6?'short':'')+'">'+esc(x.title)+'</h1>'+meta(x)+'<p class="syn">'+esc(x.overview||x.genre+' · '+x.source)+'</p><div class="actions">'+(x.video?watchButton(x):'<a class="btn primary" href="'+link(x)+'">'+icon('info')+' View details</a>')+saveButton(x)+'</div></div><div class="pager">'+featured.map((m,i)=>'<button aria-label="Show '+esc(m.title)+'" aria-pressed="'+(i===slide)+'" class="dot '+(i===slide?'current':'')+'" data-slide="'+i+'"></button>').join('')+round('Previous feature','prev','prev')+round('Next feature','next','next')+'</div>';
 }
 function home(){
  main.innerHTML='<section class="hero" aria-label="Featured titles"></section><div class="wrap">'+shelf('telugu','Popular Telugu movies')+shelf('free','Free in Telugu')+shelf('shows','Telugu series')+shelf('trending','Popular worldwide')+'</div>';
@@ -209,14 +215,14 @@ function showTitle(x){
  document.title=x.title+' • TeluguFlix';
  const groups={flatrate:'Subscription',free:'Free',ads:'With ads',rent:'Rent',buy:'Buy'};
  const providers=Object.entries(x.providers||{}).filter(([k,v])=>groups[k]&&v.length).map(([k,v])=>'<p><b>'+groups[k]+'</b> · '+esc(v.join(', '))+'</p>').join('');
- const watch=x.video?'<h3>Telugu audio · '+esc(x.source)+'</h3><p class="muted">The distributor lists this upload in Telugu. Availability depends on YouTube and your location.</p>'+external('https://www.youtube.com/watch?v='+x.id,'Open on YouTube'):
+ const watch=x.video?'<h3>Telugu audio · '+esc(x.source)+'</h3><p class="muted">The distributor lists this upload in Telugu. Availability depends on YouTube and your location.</p>'+(directOnly(x)?'<p>The owner allows playback on YouTube only.</p>':external('https://www.youtube.com/watch?v='+x.id,'Open on YouTube')):
  '<h3>Where to watch in India</h3>'+providers+'<p class="muted">'+(x.language==='te'?'TMDB lists Telugu as the original language.':'Telugu dubbing is unconfirmed.')+' Check audio tracks and availability on the provider’s page.</p>'+external(url(x)+'/watch?locale=IN',providers?'See options on TMDB':'Check providers on TMDB')+'<p class="muted">Streaming data by JustWatch</p>';
  detail.innerHTML='<div class="wrap"><a class="back" href="#'+page+'">'+icon('prev')+' Back to '+esc(headings[page])+'</a><div class="stack">'+
  (image(x)?'<div class="cover '+(x.video?'video':'')+'"><img src="'+(x.video?image(x):art(x.poster,'w500'))+'" alt=""></div>':'')+
  '<section class="info"><div class="label">'+(x.video?'Official YouTube upload':x.type==='tv'?'TV series':'Movie')+'</div><h1>'+esc(x.title)+'</h1>'+meta(x)+
  (x.genres.length?'<div class="tags">'+x.genres.map(g=>'<span>'+esc(g)+'</span>').join('')+'</div>':'')+
  '<p>'+esc(x.overview||(x.video?'Watch this Telugu-dubbed movie from '+x.source+'.':'No synopsis available.'))+'</p><div class="actions">'+
- (x.video?'<button class="btn primary" data-play="'+x.key+'">'+icon('play')+' Watch now</button>':x.type==='tv'?'<button class="btn primary" data-act="episodes">Episodes</button>':'')+
+ (x.video?watchButton(x):x.type==='tv'?'<button class="btn primary" data-act="episodes">Episodes</button>':'')+
  saveButton(x)+'</div><div class="box">'+watch+'</div></section></div><section class="episodes" hidden></section></div>';
  if(x.type==='tv') seasons(x);
  $('.back').onclick=e=>{if(fromList){e.preventDefault();history.back()}};
@@ -234,7 +240,7 @@ function seasons(x){
  function render(){
   const s=x.seasons.find(v=>String(v.number)===picker.value);
   const root=url(x)+'/season/'+s.number;
-  const episodes=s.episodes||[],count=episodes.length||s.count||0;
+  const episodes=s.episodes||[],count=Math.max(episodes.length,s.count||0);
   let start=0;
   const list=$('#episodes');
   list.innerHTML='<p class="muted">'+(count?count+' episode'+(count===1?'':'s')+' · ':'')+'<a target="_blank" rel="noopener noreferrer" href="'+root+'">Season information on TMDB ↗</a></p><div class="entries"></div>';
@@ -265,7 +271,7 @@ function route(){
  const target=location.hash.slice(1)||'home';
  const x=target.startsWith('title/')&&byKey.get(target.slice(6));
  if(x){showTitle(x);return}
- const returning=main.hidden&&target===page&&fromList;
+ const returning=main.hidden&&target===page&&fromList&&!search.matches(':focus');
  detail.hidden=true;detail.replaceChildren();main.hidden=false;fromList=false;
  page=Object.hasOwn(headings,target)?target:'home';
  document.title=headings[page]+' • TeluguFlix';
