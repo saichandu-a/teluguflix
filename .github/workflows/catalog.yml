@@ -1,0 +1,40 @@
+name: Refresh TMDB catalog
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/catalog.yml'
+  schedule:
+    - cron: '30 1 * * *'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch catalog
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse
+          key=os.environ['TMDB_API_KEY']
+          if not key: raise SystemExit('Missing TMDB_API_KEY')
+          items={}
+          for kind in ('movie','tv'):
+              for page in range(1,11):
+                  url='https://api.themoviedb.org/3/discover/'+kind+'?'+urllib.parse.urlencode({'api_key':key,'page':page,'sort_by':'popularity.desc'})
+                  try:
+                      with urllib.request.urlopen(url,timeout=30) as r: data=json.load(r)
+                  except Exception: raise SystemExit('TMDB request failed')
+                  for x in data['results']:
+                      items[kind+str(x['id'])]={'id':x['id'],'type':kind,'title':x.get('title',x.get('name')),'poster':x.get('poster_path'),'overview':x.get('overview'),'rating':x.get('vote_average'),'language':x.get('original_language'),'date':x.get('release_date',x.get('first_air_date'))}
+          with open('tmdb-catalog.json','w') as f: json.dump(list(items.values()),f,ensure_ascii=False)
+          PY
+      - name: Save public metadata
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add tmdb-catalog.json
+          git diff --cached --quiet || (git commit -m "Refresh TMDB metadata" && git push)
