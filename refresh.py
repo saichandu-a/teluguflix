@@ -39,9 +39,17 @@ def page_data(request):
 
 def enrich(item):
     path = f"{item['type']}/{item['id']}"
-    info = fetch(path, append_to_response="watch/providers")
+    info = fetch(path, append_to_response="watch/providers,videos,images,credits",
+                 include_image_language="en,te,null", include_video_language="en,te,null")
     if not info:
         return
+    videos = info.get("videos", {}).get("results", [])
+    item["trailer"] = next((v.get("key") for v in videos if v.get("type") == "Trailer"
+                            and v.get("site") == "YouTube" and v.get("official")), None)
+    logos = info.get("images", {}).get("logos", [])
+    item["logo"] = next((v.get("file_path") for lang in ("en", "te") for v in logos
+                         if v.get("iso_639_1") == lang and v.get("aspect_ratio", 0) > 1.1), None)
+    item["cast"] = [c["name"] for c in info.get("credits", {}).get("cast", [])[:6] if c.get("name")]
     india = info.get("watch/providers", {}).get("results", {}).get("IN", {})
     item["providers"] = {
         group: [p["provider_name"] for p in india[group] if p.get("provider_name")]
@@ -96,7 +104,7 @@ def build():
                             date=x.get("release_date") or x.get("first_air_date"),
                             original=x.get("original_title") or x.get("original_name"),
                             genreIds=x.get("genre_ids", []))
-                for field in ("seasons", "genres", "runtime"):
+                for field in ("seasons", "genres", "runtime", "trailer", "logo", "cast"):
                     if field in old.get(key, {}):
                         item[field] = old[key][field]
                 items[key] = item
