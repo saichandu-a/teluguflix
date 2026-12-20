@@ -57,9 +57,10 @@ def smoke(browser, w, h):
     assert '/embed/G7haVu5g-Qw?' in t.locator('#player iframe').get_attribute('src')
     assert t.locator('#openVideo').get_attribute('href').endswith('G7haVu5g-Qw')
     assert t.locator('#sourceMenu').is_hidden()
+    t.wait_for_selector('#seekButtons')
     t.locator('#sourceToggle').click()
     t.locator('[data-upload="2"]').click()
-    assert 'Hindi' in t.locator('#channel').inner_text()
+    assert 'Hindi' in t.locator('#channel').inner_text(), t.locator('#player').inner_text()
     t.locator('#retryMovie').click()
     assert '/embed/n9UxHQ1unn8?' in t.locator('#player iframe').get_attribute('src')
     t.locator('#sourceToggle').click()
@@ -157,6 +158,7 @@ def smoke(browser, w, h):
     t.goto(base+'#watch')
     t.locator('.watchLinks [href="#providers"]').click()
     t.wait_for_selector('#service')
+    assert t.locator('.providerPicks a[href^="https://www.zee5.com/movies/details/"]').count()==5
     check_width()
     def services(x):
         p=x.get('providers') or {}

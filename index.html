@@ -197,6 +197,20 @@ body[data-view=discover] .filters{margin-top:0}.countBar{display:flex;align-item
 .box .btn{max-width:100%}
 @media(max-width:640px){.filters select{min-width:0;text-overflow:ellipsis}}
 @media(max-width:480px){.watchLinks a{padding:0 9px;font-size:12px}.watchLinks{gap:4px}}
+.providerPicks{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#111115;margin-bottom:14px}
+.providerPicks>div{display:flex;align-items:center;gap:8px}
+.providerPicks>div:first-child{justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.providerPicks h2{font-size:17px}
+.providerPicks a{color:#ffb266;font-size:13px}
+.providerPicks>div:last-child{overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.providerPicks .btn{min-height:38px;font-size:14px;white-space:nowrap;padding:8px 12px;border-radius:10px;color:#fff}
+.providerPicks svg{height:15px;width:15px;color:#ffb266}
+@media(orientation:landscape) and (max-height:540px){
+ #sourceMenu{padding:6px 8px}
+ .upload{padding:7px 10px;font-size:15px}
+ .uploadNote{margin-top:1px}
+ #player #sourceHint{padding-top:6px;margin-top:4px}
+}
 </style>
 </head>
 <body>
@@ -790,11 +804,21 @@ function home(){
 }
 
 const select=(id,caption,values)=>'<select id="'+id+'" aria-label="'+caption+'">'+values.map(([v,label])=>'<option value="'+esc(v)+'">'+esc(label)+'</option>').join('')+'</select>';
+function providerGuide(){
+ const zeeMovies=[
+  ['Hanu-Man','hanu-man/0-0-1z5531939'],['Jersey','jersey/0-0-59341'],
+  ['Bimbisara','bimbisara/0-0-1z5234688'],['Bhairavam','bhairavam/0-0-1z5785936'],
+  ['Rang De','rang-de/0-0-424127']
+ ];
+ return '<section class="providerPicks"><div><h2>Telugu on ZEE5</h2><a href="https://www.zee5.com/collections/free-movies/0-8-3z5399032" target="_blank" rel="noopener noreferrer">Free collection ↗</a></div><div>'+
+  zeeMovies.map(([name,path])=>external('https://www.zee5.com/movies/details/'+path,name)).join('')+
+  '</div></section><p class="guide">Filter the JustWatch listings below by service. Check each provider for current free access, ads, languages and episodes.</p>';
+}
 function watchLinks(){
  if(!['watch','providers','discover','multi'].includes(page))return '';
  const tabs=[['watch','Free movies'],['multi','Telugu + Hindi'],['providers','Free providers']];
  return '<div class="watchLinks">'+tabs.map(([id,name])=>'<a href="#'+id+'" '+(page===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>'+
-  (page==='providers'?'<p class="guide">JustWatch lists these titles as free or ad-supported in India. Check the service for current access, languages and free episodes. <a href="https://www.zee5.com/free5" target="_blank" rel="noopener noreferrer">Explore ZEE5 FREE5 ↗</a></p>':'');
+  (page==='providers'?providerGuide():'');
 }
 function browse(){
  const uniq=values=>[...new Set(values.filter(Boolean))].sort();
