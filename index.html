@@ -419,6 +419,7 @@ const library = [
  }
 ];
 const providersIN = {
+ 1505644:['Netflix','https://www.netflix.com/in/title/83303747'],
  579974:['ZEE5','https://www.zee5.com/movies/details/rrr/0-0-1z5145092'],
  801688:['Prime Video','https://www.primevideo.com/detail/0KQU5V0T0FGF8L5L368NKW6INT'],
  811941:['Netflix','https://www.netflix.com/in/title/81728598'],
@@ -781,13 +782,13 @@ function showTitle(x){
  const groups={flatrate:'Subscription',free:'Free',ads:'With ads',rent:'Rent',buy:'Buy'};
  const providers=Object.entries(x.providers||{}).filter(([k,v])=>groups[k]&&v.length).map(([k,v])=>'<p><b>'+groups[k]+'</b> · '+esc(v.join(', '))+'</p>').join('');
  const watch=x.video?'<h3>Telugu audio · '+esc(x.source)+'</h3><p class="muted">The distributor lists this upload in Telugu. Availability depends on YouTube and your location.</p>'+(directOnly(x)?'<p>The owner allows playback on YouTube only.</p>':external('https://www.youtube.com/watch?v='+videoId(x),'Open on YouTube')):
- '<h3>Where to watch in India</h3><p>'+(x.provider?'Opens on '+x.provider[0]+'. A subscription may be required.':'This title has no in-site stream. Check the official provider for playback.')+'</p>'+providers+'<p class="muted">'+(x.language==='te'?'TMDB lists Telugu as the original language.':'Telugu dubbing is unconfirmed.')+' Check audio tracks and availability on the provider’s page.</p>'+external(url(x)+'/watch?locale=IN',providers?'See options on TMDB':'Check providers on TMDB')+'<p class="muted">Streaming data by JustWatch</p>';
+ '<h3>Where to watch in India</h3><p>'+(x.type==='movie'&&x.id===1505644?'Opens on Netflix India. A subscription is required. Choose Telugu, Hindi, Tamil, Kannada or Malayalam in the Netflix player.':x.provider?'Opens on '+x.provider[0]+'. A subscription may be required.':'This title has no in-site stream. Check the official provider for playback.')+'</p>'+providers+'<p class="muted">'+(x.language==='te'?'TMDB lists Telugu as the original language.':'Telugu dubbing is unconfirmed.')+' Check audio tracks and availability on the provider’s page.</p>'+external(url(x)+'/watch?locale=IN',providers?'See options on TMDB':'Check providers on TMDB')+'<p class="muted">Streaming data by JustWatch</p>';
  detail.innerHTML='<div class="wrap"><a class="back" href="#'+page+'">'+icon('prev')+' Back to '+esc(headings[page])+'</a><div class="stack">'+
  (image(x)?'<div class="cover '+(x.video&&!x.yt?'video':'')+'"><img src="'+(x.video&&!x.yt?image(x):art(x.poster,'w500'))+'" alt=""></div>':'')+
  '<section class="info"><div class="label">'+(x.video?'Official YouTube upload':x.type==='tv'?'TV series':'Movie')+'</div><h1>'+esc(x.title)+'</h1>'+meta(x)+
  (x.genres.length?'<div class="tags">'+x.genres.map(g=>'<span>'+esc(g)+'</span>').join('')+'</div>':'')+
  '<p>'+esc(x.overview||(x.video?'Watch this Telugu movie from '+x.source+'.':'No synopsis available.'))+'</p><div class="actions">'+
- (x.video?watchButton(x):x.provider?providerButton(x):x.type==='tv'?'<button class="btn primary" data-act="episodes">Episodes</button>':'<a class="btn primary" href="#watch">'+icon('play')+' Browse full movies</a>')+
+ (x.video?watchButton(x):x.provider?providerButton(x):x.type==='tv'?'<button class="btn primary" data-act="episodes">Episodes</button>':'<a class="btn primary" href="'+url(x)+'/watch?locale=IN" target="_blank" rel="noopener noreferrer">'+icon('external')+' Where to watch</a>')+
  trailerButton(x)+saveButton(x)+'</div>'+(x.cast?.length?'<p class="muted">Cast · '+esc(x.cast.join(', '))+'</p>':'')+'<div class="box">'+watch+'</div></section></div><section class="episodes" hidden></section></div>';
  if(x.type==='tv') seasons(x);
  $('.back').onclick=e=>{if(fromList){e.preventDefault();history.back()}};

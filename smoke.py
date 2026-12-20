@@ -135,6 +135,14 @@ def smoke(browser, w, h):
     assert t.locator('#audioControl').is_hidden()
     t.locator('#closeMovie').click()
     t.wait_for_function("!document.querySelector('iframe').hasAttribute('src')")
+    if any(x['type']=='movie' and x['id']==1505644 for x in data):
+        t.goto(base+'#title/movie-1505644')
+        t.wait_for_function("document.querySelector('.info h1')?.textContent==='ENE Repeat'")
+        netflix = t.get_by_role('link', name='Watch on Netflix', exact=True)
+        assert netflix.get_attribute('href') == 'https://www.netflix.com/in/title/83303747'
+        assert t.locator('.info [data-play]').count() == 0
+        assert 'Telugu, Hindi' in t.locator('.info .box').inner_text()
+        check_width()
     assert not errors, errors
     t.close()
     print('Passed', w, h, flush=True)
