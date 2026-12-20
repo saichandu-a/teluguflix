@@ -23,6 +23,17 @@ def smoke(browser, w, h):
     t.set_default_timeout(6000)
     # Test UI and URL wiring without requesting third-party ads or playing media.
     t.route('https://**/*', lambda r: r.abort())
+    # Exercise the documented player time interface without using a remote stream.
+    t.route('https://www.youtube.com/iframe_api',lambda r:r.fulfill(content_type='text/javascript',body='''
+    window.YT={Player:class{
+        constructor(frame,config){this.time=0;setTimeout(()=>config.events.onReady({target:this}),0)}
+        seekTo(seconds){this.time=seconds}
+        getCurrentTime(){return this.time}
+        getDuration(){return 9000}
+        destroy(){}
+    }};
+    window.onYouTubeIframeAPIReady();
+    '''))
     t.goto(base)
     t.wait_for_selector('.hero')
     def check_width():
@@ -30,6 +41,14 @@ def smoke(browser, w, h):
     check_width()
     t.locator('.hero [data-play]').click()
     assert '/embed/1DIrsAOkx1c?' in t.locator('#player iframe').get_attribute('src')
+    t.wait_for_selector('#seekButtons')
+    t.locator('[data-seek="10"]').click()
+    t.select_option('#audioPicker','Hindi')
+    assert '/embed/n9UxHQ1unn8?' in t.locator('#player iframe').get_attribute('src')
+    assert 'start=10' in t.locator('#player iframe').get_attribute('src')
+    assert t.locator('#audioLabel').inner_text() == 'HI'
+    t.select_option('#audioPicker','Telugu')
+    assert t.locator('#audioLabel').inner_text() == 'TE'
     t.locator('#sourceToggle').click()
     assert t.locator('#sourceList button').count() == 3
     assert t.locator('.upload[aria-pressed=true]').count() == 1
@@ -48,7 +67,16 @@ def smoke(browser, w, h):
     assert t.locator('#sourceMenu').is_hidden() and t.locator('#player').is_visible()
     t.locator('#closeMovie').click()
     t.wait_for_function("!document.querySelector('iframe').hasAttribute('src')")
-    t.locator('nav a[href="#watch"]').click()
+    t.locator('nav a[href="#discover"]').click()
+    t.wait_for_selector('#sourceFilter')
+    t.select_option('#sourceFilter','multi')
+    assert t.locator('.grid .card').count()==5
+    check_width()
+    t.locator('nav a[href="#anime"]').click()
+    t.wait_for_selector('.grid .card')
+    t.locator('nav a[href="#home"]').click()
+    t.wait_for_selector('.hero')
+    t.locator('.shelf a[href="#watch"]').first.click()
     t.wait_for_selector('.grid .quick')
     assert t.locator('.grid .quick').count() == 21
     assert t.locator('.grid [data-play]').count() == 20
@@ -59,7 +87,7 @@ def smoke(browser, w, h):
     t.locator('nav a[href="#home"]').click()
     t.wait_for_selector('.hero')
     t.locator('.dot').nth(1).click()
-    title = t.locator('h1').inner_text()
+    title = t.locator('h1').text_content()
     t.locator('.copy [data-save]').click()
     t.reload()
     t.locator('nav a[href="#saved"]').click()
@@ -69,6 +97,7 @@ def smoke(browser, w, h):
     t.wait_for_selector('.empty')
     t.locator('nav a[href="#home"]').click()
     t.wait_for_selector('.hero')
+    t.locator('#find').click()
     t.fill('#search', movie['original'])
     t.locator(f'.grid a[href="#title/movie-{movie["id"]}"]').click()
     t.wait_for_selector('.info')
@@ -78,11 +107,12 @@ def smoke(browser, w, h):
     t.wait_for_selector('.grid')
     assert t.input_value('#search') == movie['original']
     t.locator('nav a[href="#series"]').click()
-    t.wait_for_function("document.querySelector('h1').innerText==='Series'")
+    t.wait_for_function("document.querySelector('h1').innerText==='TV shows'")
     t.select_option('#language', 'te')
     n = sum(x['type']=='tv' and x.get('language')=='te' for x in data)
     assert t.locator('.count').inner_text().startswith(str(n)+' ')
     t.select_option('#language', '')
+    t.locator('#find').click()
     t.fill('#search', show['title'])
     t.locator(f'.card a[href="#title/tv-{show["id"]}"]').click()
     t.wait_for_selector('#season')
@@ -102,6 +132,7 @@ def smoke(browser, w, h):
     assert t.locator('#player a').get_attribute('href').endswith('F-qVFqj1lq0')
     t.locator('#sourceToggle').click()
     assert t.locator('#sourceList button').count() == 1
+    assert t.locator('#audioControl').is_hidden()
     t.locator('#closeMovie').click()
     t.wait_for_function("!document.querySelector('iframe').hasAttribute('src')")
     assert not errors, errors

@@ -1,4 +1,4 @@
-# TeluguFlix V3
+# TeluguFlix V4
 
 [Open TeluguFlix](https://saichandu-a.github.io/teluguflix/)
 
@@ -6,18 +6,18 @@ A Telugu-first movie and series guide on GitHub Pages. Search in English or by a
 
 ## Sources and availability
 
-* The Watch tab brings together 10 Telugu films matched by TMDB movie ID and 11 Telugu-dubbed uploads. Use Watch now for the embedded player or open the official YouTube link. The original YouTube entries retain their distributor-listed Telugu audio and official video IDs. Playback and regional availability are controlled by YouTube and the uploader.
+* The Watch page brings together 10 Telugu films matched by TMDB movie ID and 11 Telugu-dubbed uploads. Use Watch now for the embedded player or open the official YouTube link. The original YouTube entries retain their distributor-listed Telugu audio and official video IDs. Playback and regional availability are controlled by YouTube and the uploader.
 * TMDB original language describes the production. It does not confirm any particular provider's audio tracks. Provider listings for India come from JustWatch via TMDB. The link on each title opens the official availability guide. Season counts come from TMDB. For seasons without episode names, numbered links lead to individual TMDB records.
 * This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Playback sources
 
-Open Watch, select Watch now, then choose Sources. The check mark shows the current upload. A new upload starts from the beginning and updates the external YouTube link. The default language is Telugu. Each quality badge describes the published upload. The embedded YouTube player determines playback resolution. Use Retry to reload the current source.
+Open [Watch](https://saichandu-a.github.io/teluguflix/#watch), select Watch now, then choose Sources. The speaker control switches between available Telugu and Hindi uploads. Use Discover to filter for Telugu + Hindi. The check mark shows the current upload. The YouTube IFrame API supplies elapsed time for Continue watching and version changes. Timings may differ between uploads. If the API is unavailable, playback can start from the beginning. The external link follows the selected upload. The default language is Telugu. Each quality badge describes the published upload. The embedded YouTube player determines playback resolution. Use Retry to reload the current source.
 
 The otherUploads mapping uses the primary YouTube ID as the key. Only add authorized full-length uploads for the same film. Each entry lists a YouTube ID, publisher and audio language. Verify editions and language before adding a source.
 
 ## Maintenance
 
-Serve the repository with `python -m http.server 8000`. For local browser checks install Playwright for Python and Chrome, then run `python smoke.py`. The smoke test blocks external media requests.
+Serve the repository with `python -m http.server 8000`. For local browser checks install Playwright for Python and Chrome, then run `python smoke.py`. The smoke test blocks external media requests and simulates the YouTube time API for resume checks.
 
 The Pages workflow checks interface changes in Chrome before deployment. It publishes only index.html and tmdb-catalog.json. A scheduled refresh runs at 01:30 UTC (07:00 IST). Run the workflow manually or include `[refresh]` in a deployment commit to rebuild the catalog. Keep TMDB_API_KEY in GitHub Actions secrets. Never include credentials in public files. An incomplete catalog refresh fails before replacement.

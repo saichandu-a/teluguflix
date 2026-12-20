@@ -100,14 +100,107 @@ header{backdrop-filter:none}footer{padding-bottom:calc(90px + env(safe-area-inse
  #sourceMenu{top:52px;right:max(10px,env(safe-area-inset-right));max-height:calc(100dvh - 60px)}
  #sourceToggle,#player #openVideo,#retryMovie{font-size:12px;padding:7px}
 }
+/* Floating navigation and full-bleed feature artwork */
+:root{--pad:max(6.9vw,(100vw - 1660px)/2);--bg:#050506;--red:#ffab53;--soft:#b6b6bd}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header{position:fixed;inset:0 0 auto;justify-content:space-between;height:64px;gap:10px;background:linear-gradient(#0006,transparent);border:0;backdrop-filter:none;pointer-events:none}
+header>*{pointer-events:auto}
+.brand span{display:none}.brand svg{width:30px;height:30px}
+.glass,nav,.search{background:linear-gradient(125deg,#14141999,#090a0e72);box-shadow:inset 0 1px 1px #ffffff23,inset 0 -2px 6px #0006,0 2px 8px #0001;backdrop-filter:blur(22px) saturate(140%);border:1px solid #ffffff0a;border-radius:16px}
+nav{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:max-content;padding:4px;gap:0;height:40px;font-size:13px;background-color:#0002}
+nav a,nav a:last-child{height:32px;display:flex;align-items:center;padding:0 13px;gap:6px;font-weight:550;color:#e2e1e3;white-space:nowrap;border-radius:12px}
+nav a:not(:last-child) svg,nav a:last-child svg{display:block;width:15px;height:15px}
+nav a.active:after{display:none}nav a.active,nav a:hover,#tools>*:hover{background:#08080b78;color:white;box-shadow:inset 0 1px 1px #ffffff14}
+#tools{display:flex;padding:3px;border-radius:21px;gap:1px}
+#tools>*{width:32px;height:31px;display:grid;place-items:center;border-radius:100%;font-size:14px}
+.search{position:absolute;right:var(--pad);top:62px;width:min(380px,90vw);padding:0 15px;background:#151519f5;color:white;height:48px;border-radius:22px;border-color:#ffffff28}
+#searchClose{font-size:24px}#prefs{max-width:400px;padding:22px}#prefs p{margin:16px 0}
+body{background:#050506}
+body[data-view=discover]:before{content:"";inset:0;position:fixed;z-index:-1;background:linear-gradient(#0009,#050506ee),var(--scene) center top/cover}
+main:not([hidden])>.catalog,body[data-view=detail] main+div>.wrap{padding-top:80px}
+.catalog h1{font-size:32px}.filters{gap:8px}.filters select{flex:1;min-width:115px;max-width:240px;border-radius:24px;font-size:13px;min-height:34px;background-color:#28292eab;backdrop-filter:blur(16px);border-color:#ffffff0a}
+body[data-view=discover] #heading{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+body[data-view=discover] .filters{margin-top:0}.countBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 24px;font-size:13px}.countBar p{margin:0;font-size:13px}.countBar button{white-space:nowrap}
+.hero{padding:100px var(--pad) clamp(60px,9vh,110px);min-height:clamp(585px,95svh,1060px);align-items:flex-end;background:#111217}
+.art{inset:0;mask-image:none}.art img{object-position:center 30%}
+.hero:after{background:linear-gradient(0deg,#050506 0%,#05050680 22%,transparent 60%),linear-gradient(65deg,#000b,transparent 59%),linear-gradient(#0006,transparent 20%)}
+.copy{max-width:min(620px,68vw)}
+.copy h1{font-size:clamp(48px,6.3vw,110px);letter-spacing:-.052em;margin:0 0 14px;text-shadow:0 3px 24px #0007}
+.wordmark{display:block;max-width:min(36vw,460px);max-height:min(19vh,164px);object-fit:contain;filter:drop-shadow(0 4px 13px #0006)}
+.bits{display:flex;flex-wrap:wrap;align-items:center;gap:6px 13px;color:#f3f3f5;font-size:13px;text-shadow:0 1px 6px #000}
+.bits span{display:flex;align-items:center;gap:5px}.bits svg{width:14px;height:14px;color:#ccc}.bits span:first-child svg{color:#ffa345}.bits b{color:#ffca48}
+.syn{font-size:14px;line-height:1.52;color:#e5e4e8;max-width:455px;margin:14px 0 21px;text-shadow:0 1px 8px #000}
+.hero .actions{gap:8px}.hero .glass{display:flex;align-items:center;gap:0;padding:3px;border-radius:30px}
+.hero .btn{background:transparent;border:none;min-height:34px;border-radius:26px;padding:0 12px;font-size:13px;font-weight:600;gap:7px}
+.hero .btn:hover,.pager button:hover{background:#ffffff26}
+.hero .primary,.info .primary,.empty .primary{background:#fafafa;color:#101011}
+.hero .primary:hover,.info .primary:hover{background:#ffbb73}
+.hero .actions .glass:last-child .btn{width:34px;padding:0;font-size:0}
+.hero .actions .glass:last-child .btn svg{height:17px;width:17px}
+.hero .actions .glass:last-child button{gap:0}
+.pager.glass{bottom:clamp(60px,9vh,110px);right:var(--pad);padding:2px 9px 2px 3px;gap:1px}
+.pager .pause{width:27px;height:28px;line-height:1;font-size:12px;border-radius:50%}
+.pause svg{stroke-width:3.5}.dot{width:13px;height:26px;border-radius:10px}.dot:before{height:4px;width:7px}
+.dot.current{width:29px}.dot.current:before{height:4px;width:24px;background:white}
+.shelf{margin:20px 0 42px}.rowhead h2,.shelf h2{font-size:21px;letter-spacing:-.04em}
+.rowhead h2{position:relative}.rowhead h2:after{content:"";position:absolute;bottom:-6px;right:0;width:42%;height:2px;background:#ffa34b}
+.rail,.grid{gap:14px;row-gap:26px}.rail{grid-auto-columns:calc((100% - (var(--cols) - 1)*14px)/var(--cols))}
+.pic{border-radius:15px}.card h3{font-size:15px}.quick .primary{border:none;background:#ffffff10;color:#fff}.quick svg,.saved,.card a:hover h3,.label,.episode span:first-child{color:#ffaf58}
+.genreJump{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}.genreJump a{padding:32px 16px;border-radius:16px;text-align:center;font-size:19px;letter-spacing:-.04em;font-weight:700;background:linear-gradient(125deg,#632c18,#30190f)}
+.genreJump a:nth-child(2){background:linear-gradient(130deg,#62541c,#32280f)}.genreJump a:nth-child(3){background:linear-gradient(130deg,#20436a,#10223c)}.genreJump a:nth-child(4){background:linear-gradient(130deg,#532248,#200d20)}
+.genreJump a:hover{transform:translateY(-3px)}
+#audioControl{position:relative;display:flex;align-items:center;gap:5px;cursor:pointer;color:#fff;min-height:42px;padding:0 7px;font-size:12px;font-weight:700;border-radius:12px}
+#audioControl svg{width:21px;height:21px}#audioControl:focus-within,#audioControl:hover{background:#ffffff20}
+#audioPicker{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;font-size:16px;cursor:pointer}
+#seekButtons{display:flex;gap:8px}#seekButtons button{font-size:14px;padding:8px;border-radius:17px}#seekButtons button:hover{background:#ffffff20}
+#player,#player::backdrop{background:black}
+#player #openVideo{background:#ffffff12;color:white}#player #openVideo:hover{background:#ffffff20}
+#sourceToggle{background:none;border:none}#sourceMenu{background:#0c0c10f5}
+@media(min-width:761px) and (max-width:990px){header{padding:0 2vw}nav a,nav a:last-child{padding:0 8px;font-size:12px}#tools>*{width:26px}.filters{flex-wrap:wrap}}
+@media(max-width:760px){
+ :root{--pad:4.7vw}
+ header{height:56px}
+ nav{position:fixed;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;width:min(96vw,540px);height:60px;gap:0;padding:4px;background:#111116ed;border-radius:22px}
+ nav a,nav a:last-child{flex:1;justify-content:center;flex-direction:column;height:50px;font-size:10px;gap:4px;padding:0 1px}
+ nav a:not(:last-child) svg,nav a:last-child svg{width:19px;height:19px}
+ nav a.active{color:#ffaf58}
+ .hero{padding:100px var(--pad) 77px;min-height:clamp(520px,82svh,820px)}
+ .art img{object-position:55% center}
+ .copy{width:100%;max-width:100%}.copy h1{font-size:46px}.wordmark{max-width:72vw;max-height:128px}
+ .bits{font-size:12px;gap:6px 10px}.bits span:last-child{display:none}
+ .syn{font-size:13px;margin:11px 0 15px}
+ .pager.glass{bottom:23px;left:50%;transform:translateX(-50%);right:auto;width:max-content}
+ .hero .btn{flex:none;min-height:36px;font-size:13px}
+ .hero .actions{gap:6px}.rail{grid-auto-columns:36%}
+ .genreJump{grid-template-columns:repeat(2,1fr);gap:9px}.genreJump a{font-size:16px;padding:22px 10px}
+ .filters select{width:100%;max-width:none}.shelf{margin:12px 0 26px}
+ .rowhead h2,.shelf h2{font-size:18px}
+ #seekButtons{gap:2px}#seekButtons button{padding:6px}
+}
+@media(max-width:460px){
+ #sourceToggle{font-size:0;gap:4px;padding:4px}#sourceToggle svg{width:19px;height:19px}#sourceToggle svg:last-child{width:13px}
+ #player #openVideo,#retryMovie{padding:6px;font-size:12px}.playerFoot{gap:4px}#seekButtons button{font-size:12px;padding:4px}
+}
+@media(max-width:355px){nav a,nav a:last-child{font-size:9px}.hero .btn{padding:0 8px;font-size:12px}.playerFoot{padding-inline:6px}}
+@media(orientation:landscape) and (max-height:540px){
+ .hero{min-height:100svh;padding:75px var(--pad) 38px}.wordmark{max-height:88px}.copy h1{font-size:38px}.pager.glass{bottom:36px}.syn{-webkit-line-clamp:2}
+ #player #openVideo,#retryMovie{padding-inline:6px}#seekButtons button{padding:4px;font-size:12px}
+}
 </style>
 </head>
 <body>
 <header>
-<a class="brand" href="#home" aria-label="TeluguFlix home"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M3 5Q3 0 8 2L32 15Q36 18 32 21L8 34Q3 36 3 31Z" fill="#ff374e"/><path d="M3 5L26 18L3 31V22L11 18L3 14Z" fill="#ff6975"/><path fill="#fff" d="M12 11L24 18L12 25Z"/></svg><span>Telugu<b>Flix</b></span></a>
+<a class="brand" href="#home" aria-label="TeluguFlix home"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M3 5Q3 0 8 2L32 15Q36 18 32 21L8 34Q3 36 3 31Z" fill="#ff902c"/><path d="M3 5L26 18L3 31V22L11 18L3 14Z" fill="#ffbd66"/><path fill="#fff" d="M12 11L24 18L12 25Z"/></svg><span>Telugu<b>Flix</b></span></a>
 <nav aria-label="Main"></nav>
-<label class="search"><input id="search" type="search" placeholder="Search movies, series…" aria-label="Search movies and series" autocomplete="off"></label>
+<div id="tools" class="glass"></div><label hidden class="search"><input id="search" type="search" placeholder="Search movies, series…" aria-label="Search movies and series" autocomplete="off"><button id="searchClose" aria-label="Clear search" type="button">×</button></label>
 </header>
+<dialog id="prefs" aria-label="Settings">
+ <form method="dialog" class="rowhead"><h2>Settings</h2><button class="round" aria-label="Close settings">×</button></form>
+ <label><input type="checkbox" id="autoplay"> Automatically rotate featured movies</label>
+ <p class="muted">Your library and playback history are saved on this device.</p>
+ <button class="btn" id="clearHistory">Clear playback history</button>
+</dialog>
 <div id="status" role="status" class="status">Loading the catalog…</div>
 <main id="main"></main>
 <footer>TeluguFlix · Independent movie and series guide for India. Video availability and audio tracks depend on the uploader and your region.<br>
@@ -116,6 +209,10 @@ This product uses the <a href="https://www.themoviedb.org/">TMDB</a> API but is 
  <div class="playerBar">
   <button id="closeMovie" class="round" aria-label="Close player" autofocus></button>
   <div class="movieName"><h2 id="playing"></h2><span id="channel" aria-live="polite"></span></div>
+  <label hidden id="audioControl" title="Change audio language">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>
+   <span id="audioLabel">TE</span><select id="audioPicker" aria-label="Audio language"></select>
+  </label>
   <button type="button" id="sourceToggle" aria-label="Playback sources" aria-expanded="false" aria-controls="sourceMenu">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="3"/><rect x="2" y="13" width="20" height="8" rx="3"/><path d="M6 7h2M6 17h2"/></svg>
    Sources <span id="sourceCount"></span>
@@ -130,6 +227,7 @@ This product uses the <a href="https://www.themoviedb.org/">TMDB</a> API but is 
  <iframe title="Official YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
  <div class="playerFoot">
   <button type="button" id="retryMovie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.4 7"/></svg> Retry</button>
+  <div id="seekButtons" hidden><button data-seek="-10" aria-label="Back 10 seconds">↶ 10</button><button data-seek="10" aria-label="Forward 10 seconds">10 ↷</button></div>
   <a id="openVideo" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
  </div>
 </dialog>
@@ -361,8 +459,86 @@ const otherUploads = {
  'ij5_LLl3WLw':[['OYyZUpAqAIs','Goldmines','Hindi']]
 };
 const toggleSources=$('#sourceToggle'),sourceMenu=$('#sourceMenu');
-const playerFrame=$('#player iframe'), externalVideo=$('#openVideo');
+let playerFrame=$('#player iframe');
+const externalVideo=$('#openVideo');
 let choices=[],activeUpload=-1;
+const readLocal=(k,defaultVal)=>{try{return JSON.parse(localStorage.getItem(k))??defaultVal}catch{return defaultVal}};
+const writeLocal=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let progress=readLocal('tf-progress',{}), playingKey='', ytClient=null, pendingTime=0, readyVideo=false;
+const audioPicker=$('#audioPicker');
+function currentTime(){
+ try{return readyVideo?Math.floor(ytClient.getCurrentTime())||0:pendingTime}catch{return pendingTime}
+}
+function remember(){
+ if(!playingKey||!readyVideo)return;
+ const time=currentTime();
+ if(time<4)return;
+ const duration=ytClient.getDuration()||0;
+ if(duration>0&&duration-time<12)delete progress[playingKey];
+ else progress[playingKey]={time,duration,updated:Date.now(),id:choices[activeUpload]?.[0]};
+ writeLocal('tf-progress',progress);
+}
+function connectPlayer(){
+ if(!player.open||!window.YT?.Player||ytClient)return;
+ const frame=playerFrame;
+ const client=new YT.Player(frame,{events:{
+  onReady:e=>{if(playerFrame===frame&&player.open){readyVideo=true;$('#seekButtons').hidden=false}},
+  onStateChange:e=>{if(playerFrame!==frame)return;if(e.data===2||e.data===0)remember()}
+ }});
+ ytClient=client;
+}
+window.onYouTubeIframeAPIReady=connectPlayer;
+function startTracking(){
+ if(window.YT?.Player)connectPlayer();
+ else if(!$('#youtubeApi')){
+  const script=document.createElement('script');
+  script.id='youtubeApi';script.src='https://www.youtube.com/iframe_api';
+  script.onerror=()=>script.remove();
+  document.head.append(script);
+ }
+}
+function resetFrame(){
+ readyVideo=false;
+ $('#seekButtons').hidden=true;
+ const previous=playerFrame;
+ playerFrame=previous.cloneNode(false);
+ playerFrame.removeAttribute('src');
+ previous.replaceWith(playerFrame);
+ try{ytClient?.destroy()}catch{}
+ ytClient=null;
+}
+setInterval(()=>{if(player.open)remember()},5000);
+window.addEventListener('pagehide',remember);
+$('#seekButtons').onclick=e=>{
+ const button=e.target.closest('[data-seek]');
+ if(button&&readyVideo)ytClient.seekTo(Math.max(0,currentTime()+Number(button.dataset.seek)),true);
+};
+audioPicker.onchange=()=>{
+ const i=choices.findIndex(c=>c[2]===audioPicker.value);
+ if(i>=0&&choices[activeUpload][2]!==audioPicker.value)selectUpload(i);
+ audioPicker.focus();
+};
+function renderAudio(lang){
+ const languages=[...new Set(choices.map(c=>c[2]))];
+ audioPicker.replaceChildren(...languages.map(l=>new Option(l,l)));
+ audioPicker.value=lang;
+ audioPicker.disabled=languages.length<2;
+ $('#audioLabel').textContent=lang==='Hindi'?'HI':'TE';
+ $('#audioControl').hidden=!playingKey||languages.length<2;
+}
+function playTrailer(x){
+ if(!x||!validTrailer(x))return;
+ playingKey='';pendingTime=0;
+ $('#playing').textContent=x.title+' · Trailer';
+ choices=[[x.trailer,'Official trailer','Trailer']];
+ selectUpload(0,true);
+ player.showModal();startTracking();
+}
+function validTrailer(x){return /^[\w-]{11}$/.test(x.trailer||'')}
+function trailerButton(x){
+ return validTrailer(x)?'<button class="btn trailer" data-trailer="'+x.key+'">'+icon('movies')+' Trailer</button>':'';
+}
+
 function menuOpen(open,focus=false){
  sourceMenu.hidden=!open;
  toggleSources.setAttribute('aria-expanded',String(open));
@@ -375,8 +551,10 @@ function selectUpload(index,force=false){
  const choice=choices[index];
  if(!choice)return;
  if(activeUpload===index&&!force){menuOpen(false,true);return}
+ if(activeUpload>=0){remember();pendingTime=currentTime();resetFrame()}
  activeUpload=index;
  const [id,channel,lang]=choice;
+ renderAudio(lang);
  $('#channel').textContent=lang+' · '+channel;
  $('#channel').title=channel;
  $('#sourceCount').textContent=choices.length;
@@ -387,10 +565,11 @@ function selectUpload(index,force=false){
    (quality?'<small>'+quality+' upload</small>':'')+
    '<span class="uploadNote">'+audio+' · '+note+'</span></span>'+(i===index?icon('tick'):'')+'</button>';
  }).join('');
- $('#sourceHint').textContent=choices.length>1?'Changing the upload restarts the movie. Set playback quality in YouTube.':'One official upload available. Set playback quality in YouTube.';
+ $('#sourceHint').textContent=choices.length>1?'We try to keep your place. Different edits may shift the scene.':'One official upload available. Set playback quality in YouTube.';
  externalVideo.href='https://www.youtube.com/watch?v='+id;
  playerFrame.title=$('#playing').textContent+' · '+channel+' · '+lang;
- playerFrame.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0&autoplay=1';
+ playerFrame.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0&autoplay=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(pendingTime>0?'&start='+Math.floor(pendingTime):'');
+ if(player.open)startTracking();
  menuOpen(false,player.open);
 }
 toggleSources.onclick=()=>menuOpen(sourceMenu.hidden,true);
@@ -419,17 +598,21 @@ player.addEventListener('focusin',e=>{
 });
 player.onclose=()=>{
  menuOpen(false);
- playerFrame.removeAttribute('src');
+ remember();resetFrame();playingKey='';pendingTime=0;
  externalVideo.removeAttribute('href');
  choices=[];activeUpload=-1;
+ if(!main.hidden&&$('.hero'))home();
 };
 function play(x){
  if(!x.video||directOnly(x))return;
  $('#playing').textContent=x.title;
  const id=videoId(x);
  choices=[[id,x.source,'Telugu'],...(otherUploads[id]||[])];
- selectUpload(0,true);
- player.showModal();
+ playingKey=x.key;
+ const resume=progress[x.key];
+ pendingTime=resume?.time||0;
+ selectUpload(Math.max(0,choices.findIndex(c=>c[0]===resume?.id)),true);
+ player.showModal();startTracking();
 }
 const key='teluguflix-saved';
 let saved=new Set();
@@ -458,7 +641,14 @@ function card(x) {
  (image(x)?'<img src="'+image(x)+'" loading="lazy" alt="">':'')+badge+'</div><h3>'+esc(x.title)+'</h3><p class="sub">'+esc(sub)+'</p></a>'+action+saveButton(x,true)+'</article>';
 }
 function collection(k,x){
+ if(categories[k])return x.genres.includes(categories[k]);
  switch(k){
+ case 'anime':return x.language==='ja'&&x.genres.includes('Animation');
+ case 'tvpopular':return x.type==='tv';
+ case 'recent':return x.date&&x.date<=new Date().toISOString().slice(0,10);
+ case 'rated':return Number(x.rating)>0;
+ case 'resume':return x.video&&!!progress[x.key];
+ case 'multi':return otherUploads[videoId(x)]?.some(v=>v[2]==='Hindi');
  case 'movies':return x.type==='movie';
  case 'series':return x.type==='tv';
  case 'saved':return saved.has(x.key);
@@ -472,18 +662,62 @@ function collection(k,x){
 }
 function shelf(k,title){
  let items=all.filter(x=>collection(k,x)&&(x.poster||x.video));
+ sortCollection(k,items);
  if(k==='watch')items=items.filter(x=>x.yt);
  if(k==='telugu'||k==='shows') items=items.filter(x=>x.date&&x.date<=new Date().toISOString().slice(0,10));
  if(!items.length)return '';
  return '<section class="shelf"><div class="rowhead"><h2>'+title+'</h2><div class="controls"><a class="more" href="#'+k+'">View all</a>'+round('Previous '+title,'left','prev')+round('Next '+title,'right','next')+'</div></div><div class="rail '+(k==='free'?'wide':'')+'">'+items.slice(0,18).map(card).join('')+'</div></section>';
 }
+Object.assign(paths,{
+ discover:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M16 8 14 14 8 16 10 10Z',
+ anime:'M3 21 15 9M15 2 17 6 22 7 18 10 19 15 15 13 11 15 12 10 8 7 13 6ZM4 5V9M2 7H6M17 18V22M15 20H19',
+ settings:'M3 6H9M13 6H21M3 12H14M18 12H21M3 18H6M10 18H21M9 4V8H13V4ZM14 10V14H18V10ZM6 16V20H10V16Z',
+ bell:'M5 10A7 7 0 0 1 19 10V14L21 17H3L5 14ZM10 20Q12 23 14 20',
+ pause:'M8 5V19M16 5V19',trend:'M3 17 10 10 14 14 21 6M15 6H21V12',
+ calendar:'M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7',clock:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 15'
+});
+Object.assign(headings,{discover:'Discover',anime:'Anime',saved:'Library',series:'TV shows',recent:'Recently released',rated:'Top rated',multi:'Multiple audio languages',resume:'Continue watching',tvpopular:'Trending TV',action:'Action',comedy:'Comedy',scifi:'Science fiction',horror:'Horror'});
+$('nav').innerHTML=['home','discover','movies','series','anime','saved'].map(k=>'<a href="#'+k+'">'+icon(k)+'<span>'+headings[k]+'</span></a>').join('');
+$('#tools').innerHTML='<button aria-label="Search" id="find">'+icon('search')+'</button><a href="#recent" aria-label="New releases">'+icon('bell')+'</a><button id="settings" aria-label="Settings">'+icon('settings')+'</button>';
+let paused=readLocal('tf-paused',matchMedia('(prefers-reduced-motion: reduce)').matches),timer;
+function toggleSearch(show){
+ $('.search').hidden=!show;
+ $('#find').setAttribute('aria-expanded',String(show));
+ if(show)search.focus();
+}
+$('#find').onclick=()=>toggleSearch($('.search').hidden);
+$('#searchClose').onclick=()=>{search.value='';search.oninput();toggleSearch(false)};
+search.onkeydown=e=>{if(e.key==='Escape'){toggleSearch(false);$('#find').focus()}};
+$('#settings').onclick=()=>{$('#autoplay').checked=!paused;$('#prefs').showModal()};
+$('#autoplay').onchange=()=>{paused=!$('#autoplay').checked;writeLocal('tf-paused',paused);if($('.hero'))hero()};
+$('#clearHistory').onclick=()=>{progress={};writeLocal('tf-progress',{});$('#prefs').close();if(page==='home'&&!main.hidden)home()};
+function rotate(){
+ clearInterval(timer);
+ if(paused)return;
+ timer=setInterval(()=>{
+  if(document.hidden||main.hidden||player.open||$('#prefs').open||!$('.hero')||scrollY>120||$('.hero :focus')||$('.hero .actions:hover'))return;
+  slide=(slide+1)%featured.length;hero();
+ },10000);
+}
 function hero(){
- const x=featured[slide], photo=x.backdrop?art(x.backdrop,'w1280'):x.video?thumb(x):'';
- const visual=photo?'<img fetchpriority="high" src="'+photo+'" alt="">':'<img class="blur" src="'+image(x)+'" alt=""><img class="portrait" src="'+art(x.poster,'w780')+'" alt="">';
- $('.hero').innerHTML='<div class="art">'+visual+'</div><div class="copy"><div class="label">'+(x.video?'Full movie · Telugu':'Telugu spotlight')+'</div><h1 class="'+(x.title.length<6?'short':'')+'">'+esc(x.title)+'</h1>'+meta(x)+'<p class="syn">'+esc(x.overview||'Full Telugu movie from '+x.source)+'</p><div class="actions">'+(x.video?watchButton(x):'<a class="btn primary" href="'+link(x)+'">'+icon('info')+' View details</a>')+saveButton(x)+'</div></div><div class="pager">'+featured.map((m,i)=>'<button aria-label="Show '+esc(m.title)+'" aria-pressed="'+(i===slide)+'" class="dot '+(i===slide?'current':'')+'" data-slide="'+i+'"></button>').join('')+round('Previous feature','prev','prev')+round('Next feature','next','next')+'</div>';
+ const x=featured[slide], photo=x.backdrop?art(x.backdrop,'w1280'):thumb(x);
+ const title=x.logo?'<img class="wordmark" src="'+art(x.logo,'w500')+'" alt=""><span class="sr">'+esc(x.title)+'</span>':esc(x.title);
+ const duration=x.runtime?Math.floor(x.runtime/60)+'h '+x.runtime%60+'m':'';
+ const metaBits=[icon('trend')+' Telugu spotlight',rating(x)?'<b>★</b> '+rating(x):'',year(x)?icon('calendar')+' '+esc(year(x)):'',duration?icon('clock')+' '+duration:'',esc(x.genres.slice(0,3).join(' · '))].filter(Boolean);
+ const primary=x.video?watchButton(x).replace('Watch now','Play'):x.provider?providerButton(x):'<a class="btn primary" href="'+link(x)+'">View details</a>';
+ $('.hero').innerHTML='<div class="art"><img fetchpriority="high" src="'+photo+'" alt=""></div><div class="copy"><h1>'+title+'</h1><div class="bits">'+metaBits.map(m=>'<span>'+m+'</span>').join('')+'</div><p class="syn">'+esc(x.overview||'Full Telugu movie from '+x.source)+'</p><div class="actions"><div class="glass">'+primary+trailerButton(x)+'</div><div class="glass"><a class="btn" aria-label="Details for '+esc(x.title)+'" href="'+link(x)+'">'+icon('info')+'</a>'+saveButton(x)+'</div></div></div><div class="pager glass"><button class="pause" aria-label="'+(paused?'Play':'Pause')+' slideshow" data-act="pause">'+icon(paused?'play':'pause')+'</button>'+featured.map((m,i)=>'<button aria-label="Show '+esc(m.title)+'" aria-pressed="'+(i===slide)+'" class="dot '+(i===slide?'current':'')+'" data-slide="'+i+'"></button>').join('')+'</div>';
+ rotate();
+}
+const categories={'action':'Action','comedy':'Comedy','scifi':'Science Fiction','horror':'Horror'};
+function sortCollection(k,items){
+ if(k==='rated')items.sort((a,b)=>b.rating-a.rating);
+ if(k==='recent')items.sort((a,b)=>b.date.localeCompare(a.date));
+ if(k==='resume')items.sort((a,b)=>progress[b.key].updated-progress[a.key].updated);
+ return items;
 }
 function home(){
- main.innerHTML='<section class="hero" aria-label="Featured titles"></section><div class="wrap">'+shelf('watch','Watch Telugu movies')+shelf('free','Telugu dubs')+shelf('telugu','Explore Telugu movies')+shelf('shows','Telugu series')+shelf('trending','Popular worldwide')+'</div>';
+ const rows=[['resume','Continue watching'],['watch','Watch Telugu movies'],['trending','Trending this week'],['tvpopular','Trending TV'],['multi','Telugu & Hindi'],['rated','Top rated'],['recent','Recently released'],['free','Telugu dubs'],['telugu','Explore Telugu movies'],['shows','Telugu series'],['anime','Anime'],['scifi','Science fiction'],['comedy','Comedy'],['horror','Horror']];
+ main.innerHTML='<section class="hero" aria-label="Featured films"></section><div class="wrap">'+rows.map(([k,label],i)=>(i===7?'<section class="shelf"><h2>Browse by genre</h2><div class="genreJump">'+Object.keys(categories).map(k=>'<a href="#'+k+'">'+headings[k]+'</a>').join('')+'</div></section>':'')+shelf(k,label)).join('')+'</div>';
  hero();
  document.querySelectorAll('.rail').forEach(rail=>{
   const [left,right]=rail.previousElementSibling.querySelectorAll('button');
@@ -491,6 +725,7 @@ function home(){
   rail.onscroll();
  });
 }
+
 const select=(id,caption,values)=>'<select id="'+id+'" aria-label="'+caption+'">'+values.map(([v,label])=>'<option value="'+esc(v)+'">'+esc(label)+'</option>').join('')+'</select>';
 function browse(){
  const uniq=values=>[...new Set(values.filter(Boolean))].sort();
@@ -499,11 +734,16 @@ function browse(){
  const tags=uniq(base.flatMap(x=>x.genres));
  const options=[['','All languages'],['dub','Telugu dubs'],['te','Telugu originals'],...langs.filter(([k])=>k!=='te')].filter(([k])=>!k||k==='dub'&&base.some(x=>x.video&&!x.yt)||base.some(x=>x.language===k));
  main.innerHTML='<div class="wrap catalog"><h1 id="heading"></h1><div class="filters">'+
- (['home','explore','saved','trending'].includes(page)?select('kind','Format',[['','Movies & series'],['movie','Movies'],['tv','Series']]):'')+
+ (['home','discover','explore','saved','trending','anime'].includes(page)?select('kind','Format',[['','Movies & series'],['movie','Movies'],['tv','Series']]):'')+
  (options.length>2?select('language','Language',options):'')+
+ (page==='discover'?select('sourceFilter','Source',[['','All titles'],['video','Full movies'],['multi','Telugu + Hindi'],['provider','Streaming links']])+
+ select('decade','Decade',[['','Any decade'],...uniq(base.map(x=>year(x)?.slice(0,3))).reverse().map(y=>[y,y+'0s'])])+
+ select('stars','Rating',[['','Any rating'],['6','6+ stars'],['7','7+ stars'],['8','8+ stars'],['9','9+ stars']])+
+ select('length','Length',[['','Any length'],['short','Under 90 min'],['medium','90–120 min'],['long','Over 120 min']]):'')+
  select('genre','Genre',[['','All genres'],...tags.map(g=>[g,g])])+
  select('order','Sort by',[['','Recommended'],['rating','Highest rated'],['date','Newest first'],['title','A to Z']])+
- '</div><p class="count" aria-live="polite"></p><div id="results"></div></div>';
+ '</div><div class="countBar"><p class="count" aria-live="polite"></p><button id="surprise">⤨ &nbsp; Surprise me</button></div><div id="results"></div></div>';
+ $('#surprise').onclick=()=>{if(current.length){fromList=true;location.hash=link(current[Math.floor(Math.random()*current.length)])}};
  $('.filters').onchange=filter;
  filter();
 }
@@ -511,6 +751,13 @@ function filter(){
  const q=norm(search.value),kind=$('#kind')?.value,lang=$('#language')?.value,genre=$('#genre').value,sort=$('#order').value;
  $('#heading').textContent=page==='home'?'Search results':page==='watch'?'Watch full movies':headings[page];
  current=all.filter(x=>collection(page,x)&&(!kind||x.type===kind)&&(!lang||(lang==='dub'?x.video&&!x.yt:lang===x.language))&&(!genre||x.genres.includes(genre))&&(!q||x.search.includes(q)));
+ const source=$('#sourceFilter')?.value,decade=$('#decade')?.value,stars=$('#stars')?.value,length=$('#length')?.value;
+ if(source)current=current.filter(x=>source==='multi'?collection('multi',x):!!x[source]);
+ if(decade)current=current.filter(x=>year(x)?.startsWith(decade));
+ if(stars)current=current.filter(x=>x.rating>=Number(stars));
+ if(length)current=current.filter(x=>x.runtime&&(length==='short'?x.runtime<90:length==='long'?x.runtime>120:x.runtime>=90&&x.runtime<=120));
+ if(!sort)sortCollection(page,current);
+ $('#surprise').hidden=!current.length;
  if(sort==='title')current.sort((a,b)=>a.title.localeCompare(b.title));
  if(sort==='date')current.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  if(sort==='rating')current.sort((a,b)=>(b.rating||0)-(a.rating||0));
@@ -541,7 +788,7 @@ function showTitle(x){
  (x.genres.length?'<div class="tags">'+x.genres.map(g=>'<span>'+esc(g)+'</span>').join('')+'</div>':'')+
  '<p>'+esc(x.overview||(x.video?'Watch this Telugu movie from '+x.source+'.':'No synopsis available.'))+'</p><div class="actions">'+
  (x.video?watchButton(x):x.provider?providerButton(x):x.type==='tv'?'<button class="btn primary" data-act="episodes">Episodes</button>':'<a class="btn primary" href="#watch">'+icon('play')+' Browse full movies</a>')+
- saveButton(x)+'</div><div class="box">'+watch+'</div></section></div><section class="episodes" hidden></section></div>';
+ trailerButton(x)+saveButton(x)+'</div>'+(x.cast?.length?'<p class="muted">Cast · '+esc(x.cast.join(', '))+'</p>':'')+'<div class="box">'+watch+'</div></section></div><section class="episodes" hidden></section></div>';
  if(x.type==='tv') seasons(x);
  $('.back').onclick=e=>{if(fromList){e.preventDefault();history.back()}};
  scrollTo(0,0);
@@ -585,8 +832,11 @@ function seasons(x){
 }
 function route(){
  if(!ready)return;
+ clearInterval(timer);
+ toggleSearch(false);
  if(player.open)player.close();
  const target=location.hash.slice(1)||'home';
+ document.body.dataset.view=target.startsWith('title/')?'detail':target;
  const x=target.startsWith('title/')&&byKey.get(target.slice(6));
  if(x){showTitle(x);return}
  const returning=main.hidden&&target===page&&fromList&&!search.matches(':focus');
@@ -604,15 +854,17 @@ function route(){
   return;
  }
  search.value='';
+ if(page==='discover')document.body.style.setProperty('--scene','url("'+art(featured[0].backdrop,'w1280')+'")');
  if(page==='home')home();else browse();
  scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 search.oninput=()=>{
  if(!ready)return;
+ clearInterval(timer);
  if(main.hidden){
   const q=search.value;
-  history.replaceState(null,'','#home');route();search.value=q;
+  history.replaceState(null,'','#home');route();toggleSearch(true);search.value=q;
  }
  if(!search.value.trim()&&page==='home')home();
  else if($('.filters'))filter();
@@ -622,6 +874,7 @@ search.oninput=()=>{
 document.addEventListener('error',e=>{
  if(e.target.tagName==='IMG'){
   const img=e.target;
+  if(img.classList.contains('wordmark')){img.nextElementSibling?.classList.remove('sr');img.remove();return}
   if(img.closest('.art')&&!img.classList.contains('portrait')&&featured[slide].poster){
    img.className='portrait';img.src=art(featured[slide].poster,'w780');
   }else img.remove();
@@ -643,6 +896,8 @@ document.addEventListener('click',e=>{
   });
   if(!main.hidden&&page==='saved')filter();
  }
+ if(b.dataset.trailer)playTrailer(byKey.get(b.dataset.trailer));
+ if(act==='pause'){paused=!paused;writeLocal('tf-paused',paused);hero()}
  if(video)play(byKey.get(video));
  if(spot!==undefined||act==='prev'||act==='next'){
   slide=spot!==undefined?Number(spot):(slide+(act==='prev'?-1:1)+featured.length)%featured.length;
@@ -676,10 +931,10 @@ async function init(){
  all=[...originals,...videos,...titles.filter(x=>!pinned.has(x.key))];
  for(const x of all){
   if(x.type==='movie'&&providersIN[x.id])x.provider=providersIN[x.id];
-  x.search=norm([x.title,x.original,x.source,...x.genres].filter(Boolean).join(' '));
+  x.search=norm([x.title,x.original,x.source,...(x.cast||[]),...x.genres].filter(Boolean).join(' '));
   byKey.set(x.key,x);
  }
- featured=originals.slice(0,5);
+ featured=[originals[0],originals[1],...originals.slice(2).filter(x=>x.backdrop),...originals.slice(2).filter(x=>!x.backdrop)].slice(0,6);
  ready=true;
  const q=search.value;
  route();
