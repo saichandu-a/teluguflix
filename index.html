@@ -1,6 +1,65 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Telugu Flix — Official Telugu movies</title><meta name="description" content="Explore official Telugu-dubbed movies."><style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#0b0c13;color:#f5f5fa;--accent:#f8c45e;--muted:#a5a6b3}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{cursor:pointer}header{position:sticky;top:0;z-index:3;background:#0b0c13f5;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:16px 5%;border-bottom:1px solid #292b37}.logo{font-size:24px;font-weight:900;letter-spacing:-1px;color:white;text-decoration:none}.logo span{color:var(--accent)}nav{display:flex;gap:7px}button,input,select{background:#191b26;color:inherit;border:1px solid #353744;border-radius:9px;padding:9px 12px}nav button.active,.primary{background:var(--accent);color:#17120b;font-weight:800;border-color:var(--accent)}#search{margin-left:auto}main{max-width:1500px;margin:auto;padding:24px 5%}.hero{border:1px solid #343544;border-radius:20px;min-height:350px;display:flex;align-items:center;padding:clamp(24px,6vw,75px);background:radial-gradient(ellipse at 85% 20%,#795b27,#272a3b 40%,#151722 77%);position:relative;overflow:hidden}.hero:after{content:'తెలుగు';position:absolute;right:4%;top:12%;font-size:clamp(65px,14vw,180px);font-weight:900;color:#f8c45e20;pointer-events:none}.hero div{position:relative;z-index:1}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(34px,6vw,72px);line-height:1.06;letter-spacing:-2px;margin:12px 0}.hero p{max-width:480px;color:#d7d7df}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:32px}.toolbar h2{margin:0}.filters{display:flex;gap:7px;flex-wrap:wrap}.note{color:var(--muted);font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}.movie{min-width:0}.poster{width:100%;aspect-ratio:16/10;position:relative;overflow:hidden;display:flex;align-items:flex-end;text-align:left;background:#252839;padding:12px}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.poster:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#000b,transparent 80%)}.poster strong{position:relative;z-index:1;color:white;text-shadow:0 1px 5px #000}.chip{position:absolute;z-index:2;top:8px;left:8px;background:#10121be8;color:#ffe2a5;border-radius:5px;padding:5px 7px;font-size:10px}.movie h3{font-size:15px;margin:10px 0 4px}.movie p{font-size:12px;color:var(--muted);margin:0 0 9px}.save{font-size:12px;color:var(--accent);background:none;padding:6px 9px}footer{border-top:1px solid #292b37;padding:25px 5%;color:var(--muted);font-size:12px}dialog{width:min(900px,95vw);max-height:90vh;background:#171923;color:white;border:1px solid #343744;border-radius:15px;padding:18px}dialog::backdrop{background:#000d}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.dialoghead h2{margin:0;font-size:21px}iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:black}a{color:var(--accent)}.empty{grid-column:1/-1;color:var(--muted);padding:30px 0}@media(max-width:600px){#search{margin:0;width:100%}nav{order:3;width:100%}.hero{min-height:310px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.poster strong{font-size:13px}.chip{font-size:9px}.movie p{font-size:11px}}
-.hero{background-size:cover;background-position:center}.hero:after{display:none}.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}.movie a{text-decoration:none;color:inherit}.movie img{transition:transform .2s}.movie a:hover img{transform:scale(1.025)}#tmcards .movie{background:#151722;border-radius:12px;padding:8px}#detail img{width:130px;border-radius:10px;float:left;margin:0 16px 12px 0}#detail p{line-height:1.6}#episodes{clear:both}#tmcards .movie button{width:100%;margin-top:6px} @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body><header><a class="logo" href="./">TELUGU<span>FLIX</span></a><nav aria-label="Catalog"><button class="active" data-view="all">Home</button><button data-view="movies">Movies</button><button data-view="saved">Watchlist</button></nav><input id="search" type="search" placeholder="Search movies…" aria-label="Search movies"></header><main><section class="hero"><div><div class="eyebrow">OFFICIAL TELUGU MOVIES</div><h1>Entertainment.<br>In your language.</h1><p>Discover international films with Telugu audio from distributor uploads.</p><p>తెలుగు • Free to watch • Official sources</p><button class="primary" id="featured">▶ Watch Bark Ranger</button></div></section><section><div class="toolbar"><h2 id="heading">Discover movies</h2><div class="filters"><select id="language" aria-label="Audio language"><option value="te">తెలుగు — Telugu</option><option value="all">All available languages</option><option value="en">English</option></select><select id="genre" aria-label="Genre"><option value="all">All genres</option></select></div></div><p id="count" class="note" aria-live="polite"></p><div class="grid" id="cards"></div></section><section><div class="toolbar"><h2>Explore movies & series</h2><select id="original"><option value="all">All original languages</option><option value="te">Telugu originals</option><option value="en">English originals</option><option value="hi">Hindi originals</option><option value="ja">Japanese originals</option></select><select id="kind"><option value="all">Movies & TV</option><option value="movie">Movies</option><option value="tv">TV series</option></select></div><p class="note" id="tmstatus">Loading TMDB catalog…</p><div class="grid" id="tmcards"></div></section><dialog id="detail"><div class="dialoghead"><h2 id="dt"></h2><button id="dc">✕</button></div><div id="db"></div><div id="episodes"></div></dialog></main><footer>Telugu Flix · Independent movie discovery site. Videos are embedded from YouTube, not hosted here. Availability, ads and audio tracks are controlled by the uploader and YouTube.<p>This product uses the TMDB API but is not endorsed or certified by TMDB. <a href="https://www.themoviedb.org/">TMDB</a></p></footer><dialog id="player"><div class="dialoghead"><h2 id="title"></h2><button id="close" aria-label="Close player">✕</button></div><iframe id="embed" title="YouTube video player" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="note" id="status"></p><a id="source" target="_blank" rel="noopener noreferrer">Open official video on YouTube ↗</a></dialog><script>
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0f">
+<title>TeluguFlix • Movies &amp; Series</title>
+<meta name="description" content="Explore Telugu movies, series and official dubbed videos. Browse episodes, save favourites and find streaming options in India.">
+<link rel="preconnect" href="https://image.tmdb.org">
+<style>
+:root{color-scheme:dark;--bg:#090a0f;--line:#ffffff20;--soft:#a7a9b6;--red:#ff4253;--pad:max(4.6vw,(100vw - 1580px)/2);font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#fafafa}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:none;padding:0}button,a,select{touch-action:manipulation}button,a{transition:background .2s,color .2s,transform .2s}button:disabled{opacity:.3;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ff8592;outline-offset:2px}svg{height:1.25em;width:1.25em;vertical-align:middle;flex:none}body:has(dialog[open]){overflow:hidden}
+header,nav,.brand,.search,.actions,.meta,.rowhead,.controls,.btn,.label,.pager,.filters,.stack,.tags{display:flex;align-items:center;gap:12px}
+header{height:76px;position:sticky;top:0;z-index:5;padding:0 var(--pad);gap:4vw;background:#090a0ff5;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff0a}
+.brand{font-size:25px;font-weight:850;letter-spacing:-1.25px;gap:9px;line-height:1}.brand b,.active,.label,.verify{color:var(--red)}.brand svg{width:33px;height:34px}
+nav{gap:clamp(18px,2.4vw,42px);height:100%;font-weight:600;color:#b5b6c1;font-size:14px}
+nav a{display:flex;align-items:center;gap:6px;height:100%;position:relative}nav a.active{color:white}nav a.active:after{content:"";background:var(--red);position:absolute;bottom:14px;left:15%;width:70%;height:3px;border-radius:4px}nav a:not(:last-child) svg{display:none}nav a:hover,.more:hover,footer a:hover{color:white}
+.search{margin-left:auto;background:#191b22;border:1px solid #ffffff14;border-radius:30px;padding:0 16px;color:#acaeba;font-size:14px;width:min(24vw,320px);height:41px;gap:9px}
+.search:focus-within{border-color:var(--red)}.search input{width:100%;min-width:0;background:none;border:0;outline:none;color:white;padding:0}.search input::placeholder{color:#a5a6b2}.search input:focus-visible{outline:none}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(450px,38vw,650px);padding:54px var(--pad) 80px;overflow:hidden;background:radial-gradient(ellipse at 75% 38%,#783329,#24151f 48%,#0d0b12 70%)}
+.art,.hero:after{position:absolute;inset:0;z-index:-1;pointer-events:none}.art img{width:100%;height:100%;object-fit:cover;object-position:60% 34%}.art{left:18%;mask-image:linear-gradient(90deg,transparent,black 30%)}.hero:after{content:"";background:linear-gradient(90deg,#090a0ffa,#090a0fc9 29%,#090a0f18 71%),linear-gradient(0deg,var(--bg),transparent 39%,#090a0f17 88%,#090a0f55)}
+.art .portrait{object-position:50% 31%;margin-left:38%;width:53%;mask-image:linear-gradient(90deg,transparent,black 24%,black 82%,transparent)}.art .blur{position:absolute;inset:0;filter:blur(32px);opacity:.58;z-index:-1}
+.copy{max-width:min(590px,55vw)}.label{font-size:11px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:#ff6370}.label:before{content:"";width:28px;height:2px;background:currentColor}
+h1{letter-spacing:-.055em;line-height:1.04;margin:16px 0 18px;font-size:clamp(44px,5.3vw,80px);overflow-wrap:anywhere;text-wrap:balance}.short{font-size:clamp(78px,8vw,124px);font-weight:950;letter-spacing:-.06em}
+.meta{flex-wrap:wrap;gap:8px 13px;color:#e6e7eb;font-size:14px;font-weight:550}.meta span+span:before{content:"";display:inline-block;background:#ffffff7a;width:4px;height:4px;border-radius:100%;margin:0 12px 3px 0}.rating{color:#ffca55}.syn{color:#d2d2db;font-size:16px;line-height:1.6;max-width:510px;margin:18px 0 24px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.actions,.filters,.tags{flex-wrap:wrap}.btn,select{border:1px solid var(--line);background:#22242edb;border-radius:10px;padding:0 18px;min-height:45px;justify-content:center;font-size:14px;font-weight:650;gap:9px}.btn:hover,.round:hover:not(:disabled),.save:hover{background:#41434e}.primary{background:#e92b40;border-color:transparent}.primary:hover{background:#ff3b4d}.pager{position:absolute;bottom:34px;right:var(--pad);gap:8px}.pager .round:first-of-type{margin-left:8px}.dot{width:18px;height:34px;display:grid;place-items:center}.dot:before{content:"";background:#ffffff62;width:8px;height:8px;border-radius:10px}.dot.current{width:30px}.dot.current:before{width:29px;background:var(--red)}.round,.save{display:grid;place-items:center;background:#14151cb0;border:1px solid #ffffff3d;border-radius:50%;height:37px;width:37px}
+.wrap{padding:0 var(--pad)}.shelf{margin:4px 0 34px}.rowhead{justify-content:space-between;margin:0 0 16px}.rowhead h2,h2{font-size:clamp(21px,2vw,29px);letter-spacing:-.035em;line-height:1.2}.more{font-size:13px;color:#c9cbd7;font-weight:600;white-space:nowrap}.controls{gap:8px}.controls .round{height:30px;width:30px;font-size:14px}.controls .more{margin-right:10px}
+.rail,.grid{display:grid;--cols:6;gap:clamp(12px,1.35vw,24px);grid-template-columns:repeat(var(--cols),minmax(0,1fr));row-gap:26px}
+.rail{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - (var(--cols) - 1)*clamp(12px,1.35vw,24px))/var(--cols));overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px;margin:-4px}.wide{--cols:4}
+.card{position:relative;min-width:0;scroll-snap-align:start}.card a{display:block;border-radius:12px}.pic{aspect-ratio:2/3;background:linear-gradient(145deg,#302331,#141621 70%);position:relative;overflow:hidden;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center}.pic strong{text-align:center;padding:12px;color:#d7cfd9;overflow-wrap:anywhere}.pic img,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}.wide .pic{aspect-ratio:16/9}.wide .pic img{object-fit:cover}.card a:hover img{transform:scale(1.05)}.card a:hover h3{color:#ff6c79}.card h3,.sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card h3{margin:10px 0 2px;font-size:16px;font-weight:650;letter-spacing:-.015em}.sub{font-size:13px;color:var(--soft)}.save{position:absolute;top:9px;right:9px;width:33px;height:33px;background:#090a0fd4;font-size:14px;backdrop-filter:blur(8px)}.saved{color:#ff7180}.badge{position:absolute;bottom:9px;left:9px;padding:4px 8px;border-radius:6px;background:#090a0fdf;font-size:11px;font-weight:700}.badge i{font-style:normal;color:#ffcb50;margin-right:4px}.badge.play{background:#d91e34}.catalog{min-height:75vh;padding-top:32px}.catalog h1,.info h1{font-size:clamp(32px,4vw,58px)}.filters{margin:22px 0 16px;gap:10px}select{max-width:100%;padding:8px 14px;min-height:40px;color:#efeff3;background:#1b1c25}.count,.muted,footer{color:var(--soft);font-size:14px}.count{margin-bottom:20px}.empty{text-align:center;padding:64px 10px}.empty p{margin:12px 0 22px}.empty .btn,.load{width:fit-content;margin:24px auto}
+footer{border-top:1px solid var(--line);padding:28px var(--pad) 40px;font-size:12px;line-height:1.8;margin-top:42px}footer a{color:#dadbe4;text-decoration:underline}
+.back{display:inline-flex;gap:6px;align-items:center;margin:24px 0;font-size:14px;color:#ddd}.stack{align-items:flex-start;gap:clamp(20px,4vw,72px);padding:12px 0 34px}.cover{position:relative;width:min(27vw,350px);aspect-ratio:2/3;flex:none;border-radius:16px;overflow:hidden;background:#21222a}.cover.video{aspect-ratio:16/10}.info{max-width:800px;min-width:0}.info>p{margin:20px 0;color:#d0d1dc;line-height:1.65}.tags{margin-top:16px;gap:8px}.tags span{background:#21232b;border-radius:6px;padding:5px 10px;font-size:13px}.box{border:1px solid var(--line);background:#13151d;border-radius:14px;padding:20px;margin:22px 0 0}.box p{margin:8px 0;font-size:14px}.box .btn{margin-top:16px;width:fit-content}.episodes{border-top:1px solid var(--line);padding:26px 0;margin-bottom:20px}.episodes .rowhead{flex-wrap:wrap}.episode{padding:14px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px}.episode:hover{background:#1a1c24}.episode span:first-child{color:#ff7b87;font-weight:700}.episode svg{margin-left:auto}
+dialog{margin:auto;border:1px solid var(--line);border-radius:18px;padding:20px;width:min(960px,96vw);background:#101118;color:white}dialog::backdrop{background:#000d}iframe{border:none;width:100%;aspect-ratio:16/9}dialog a{display:inline-block;margin-top:10px;color:#ff8796}.status{padding:26px var(--pad);color:#ffc2c6}
+@media(max-width:1100px){.rail,.grid{--cols:5}.wide{--cols:3}header{gap:3vw}.brand{font-size:22px}nav{gap:18px}}
+@media(max-width:880px){.rail,.grid{--cols:4}.wide{--cols:2}nav a:last-child svg{display:none}.search{width:21vw}.hero{min-height:440px}.copy{max-width:65vw}}
+@media(max-width:760px){
+header{height:64px;gap:10px}.brand{font-size:21px;gap:5px}.brand svg{width:26px}.search{width:min(46vw,300px);height:37px;padding:0 10px;font-size:13px;gap:6px}.search input{font-size:16px}.search input::placeholder{font-size:12px}
+nav{position:fixed;top:calc(100dvh - 62px - env(safe-area-inset-bottom));left:0;width:100%;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#11121afc;justify-content:space-around;gap:0;border-top:1px solid var(--line)}nav a{flex-direction:column;justify-content:center;gap:3px;font-size:11px;flex:1}nav a.active{color:#ff5869}nav a.active:after{display:none}nav a svg,nav a:not(:last-child) svg,nav a:last-child svg{display:block;font-size:17px}
+header{backdrop-filter:none}footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}.rail,.grid{--cols:3}.wide{--cols:2}.stack{display:block}.cover{width:120px;float:left;margin:0 18px 15px 0}.cover.video{width:100%;float:none;aspect-ratio:16/9}.info>p{clear:both;padding-top:14px}.info h1{font-size:30px}.info .meta{font-size:12px;gap:6px}.info .meta span+span:before{margin-right:6px}.info .label{letter-spacing:1px}.info .label:before{display:none}.info .tags{clear:both;padding-top:8px}.controls .round{display:none}.controls .more{margin:0}.shelf{margin-bottom:28px}
+}
+@media(max-width:600px){
+.hero{align-items:flex-end;min-height:490px;padding-top:190px;padding-bottom:66px}.art{left:0;bottom:21%;mask-image:none}.art img{object-position:56% 28%}.art .portrait{margin:0;width:100%;mask-image:none;object-position:50% 24%}.hero:after{background:linear-gradient(0deg,var(--bg) 8%,#090a0ff5 24%,#090a0f99 49%,transparent 79%),linear-gradient(90deg,#090a0f40,transparent)}
+.copy{max-width:100%;width:100%}.label{font-size:10px}.syn{font-size:14px;margin:10px 0 18px;-webkit-line-clamp:2;line-height:1.5}h1{font-size:36px;margin:9px 0 12px}.short{font-size:66px}.meta{font-size:13px;gap:8px}.meta span+span:before{margin-right:8px}.pager{right:0;left:0;bottom:15px;justify-content:center;gap:4px}.pager .round{display:none}.dot{height:36px;width:24px}.dot:before{height:6px;width:6px}.dot.current:before{height:6px;width:23px}.actions{gap:8px}.actions .btn{flex:1;padding:0 10px;white-space:nowrap;font-size:13px;gap:7px}.rail{grid-auto-columns:39%}.rail.wide{grid-auto-columns:74%}.grid{--cols:2}.card h3{font-size:14px}.sub{font-size:12px}.filters{display:grid;grid-template-columns:1fr 1fr}.filters select{width:100%;font-size:13px;padding:8px}.box{padding:15px}.rowhead h2{font-size:20px}.rowhead{margin-bottom:12px}.stack{padding:0 0 24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#home" aria-label="TeluguFlix home"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M3 5Q3 0 8 2L32 15Q36 18 32 21L8 34Q3 36 3 31Z" fill="#ff374e"/><path d="M3 5L26 18L3 31V22L11 18L3 14Z" fill="#ff6975"/><path fill="#fff" d="M12 11L24 18L12 25Z"/></svg><span>Telugu<b>Flix</b></span></a>
+<nav aria-label="Main"></nav>
+<label class="search"><input id="search" type="search" placeholder="Search movies, series…" aria-label="Search movies and series" autocomplete="off"></label>
+</header>
+<div id="status" role="status" class="status">Loading the catalog…</div>
+<main id="main"></main>
+<footer>TeluguFlix · Independent movie and series guide for India. Video availability and audio tracks depend on the uploader and your region.<br>
+This product uses the <a href="https://www.themoviedb.org/">TMDB</a> API but is not endorsed or certified by TMDB. Streaming availability via <a href="https://www.justwatch.com/in">JustWatch</a>.</footer>
+<dialog id="player" aria-labelledby="playing"><div class="rowhead"><h2 id="playing"></h2><button class="round" aria-label="Close player"></button></div>
+<iframe title="Official YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<p class="muted">If playback is restricted here, try the distributor’s YouTube page.</p><a target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></dialog>
+<script>
+'use strict';
 const catalog=[
 ['Bark Ranger','Family adventure','cl_CMV2MvF4','Ultra Telugu'],
 ['The Fury of Five','Martial arts','F-qVFqj1lq0'],
@@ -14,11 +73,289 @@ const catalog=[
 ['Mountain Hunt: Edge of Survival','Thriller','-2FK7NoXVS0'],
 ['Hunted: Empire of Ashes','Action','PaL2hsdnOsM']
 ].map(([title,genre,id,source='Star Entertainment Telugu'])=>({title,genre,id,source,audio:['te']}));
-const $=id=>document.getElementById(id);let view='all',saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('teluguflix-saved')||'[]'))}catch{}function persist(){try{localStorage.setItem('teluguflix-saved',JSON.stringify([...saved]))}catch{}}for(const g of [...new Set(catalog.map(m=>m.genre))].sort())$('genre').add(new Option(g,g));
-function render(){const q=$('search').value.trim().toLowerCase(),lang=$('language').value,g=$('genre').value;const items=catalog.filter(m=>(view!=='saved'||saved.has(m.id))&&(lang==='all'||m.audio.includes(lang))&&(g==='all'||m.genre===g)&&(m.title+' '+m.genre+' '+m.source).toLowerCase().includes(q));$('heading').textContent=view==='saved'?'Your watchlist':view==='movies'?'Movies':'Discover movies';$('count').textContent=items.length+' titles · Telugu audio listed by distributor';$('cards').replaceChildren();if(!items.length){const e=document.createElement('p');e.className='empty';e.textContent='No matching titles. English audio is not yet verified for these films.';$('cards').append(e);return}for(const m of items){const a=document.createElement('article');a.className='movie';const p=document.createElement('button');p.className='poster';p.setAttribute('aria-label','Play '+m.title);const img=document.createElement('img');img.src='https://i.ytimg.com/vi/'+m.id+'/hqdefault.jpg';img.alt='';img.loading='lazy';img.onerror=()=>img.remove();const chip=document.createElement('span');chip.className='chip';chip.textContent='తెలుగు · TELUGU';const t=document.createElement('strong');t.textContent='▶ '+m.title;p.append(img,chip,t);p.onclick=()=>play(m);const h=document.createElement('h3');h.textContent=m.title;const d=document.createElement('p');d.textContent=m.genre+' · '+m.source;const s=document.createElement('button');s.className='save';s.textContent=saved.has(m.id)?'✓ Saved':'+ Watchlist';s.onclick=()=>{saved.has(m.id)?saved.delete(m.id):saved.add(m.id);persist();render()};a.append(p,h,d,s);$('cards').append(a)}}
-function play(m){$('title').textContent=m.title;$('status').textContent='Telugu-dubbed upload by '+m.source+'. Other audio tracks are not verified. If playback is blocked, open the official video below.';$('embed').src='https://www.youtube-nocookie.com/embed/'+m.id+'?playsinline=1&rel=0';$('source').href='https://www.youtube.com/watch?v='+m.id;$('player').showModal()}$('close').onclick=()=>$('player').close();$('player').addEventListener('close',()=>$('embed').removeAttribute('src'));$('featured').onclick=()=>play(catalog[0]);for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));render()};$('search').oninput=render;$('language').onchange=render;$('genre').onchange=render;render();
- 
-let tm=[];function renderTM(){const q=$('search').value.toLowerCase(),kind=$('kind').value;const lang=$('original').value;const list=tm.filter(x=>(kind==='all'||x.type===kind)&&(lang==='all'||x.language===lang)&&x.title.toLowerCase().includes(q));$('tmstatus').textContent=list.length+' discovery titles · Telugu audio and playback not verified';$('tmcards').replaceChildren();for(const x of list){const a=document.createElement('article');a.className='movie';const link=document.createElement('a');link.href='https://www.themoviedb.org/'+x.type+'/'+x.id;link.target='_blank';link.rel='noopener noreferrer';const img=document.createElement('img');img.loading='lazy';img.alt=x.title;img.style.cssText='width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:#252839';if(x.poster)img.src='https://image.tmdb.org/t/p/w342'+x.poster;const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.textContent=(x.type==='tv'?'TV series':'Movie')+' · '+(x.date||'').slice(0,4)+' · '+Number(x.rating||0).toFixed(1)+'/10';link.append(img,h);link.removeAttribute('href');link.style.cursor='pointer';link.tabIndex=0;link.onclick=()=>details(x);link.onkeydown=e=>{if(e.key==='Enter')details(x)};const b=document.createElement('button');b.textContent='Details & watch options';b.onclick=()=>details(x);a.append(link,p,b);$('tmcards').append(a)}}$('kind').onchange=renderTM;$('original').onchange=renderTM;$('search').addEventListener('input',renderTM);fetch('tmdb-catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{tm=data;renderTM()}).catch(()=>{$('tmstatus').textContent='Catalog refresh pending. Official videos above remain available.'});
-
-function details(x){$('dt').textContent=x.title;const d=$('db');d.replaceChildren();$('episodes').replaceChildren();if(x.poster){const i=document.createElement('img');i.src='https://image.tmdb.org/t/p/w342'+x.poster;i.alt=x.title;d.append(i)}const p=document.createElement('p');p.textContent=x.overview||'No synopsis available.';const meta=document.createElement('p');meta.textContent='Original language: '+x.language+' · Rating: '+Number(x.rating||0).toFixed(1)+' · '+(x.date||'')+' · Telugu dubbed audio not verified';d.append(p,meta);const a=document.createElement('a');a.href='https://www.themoviedb.org/'+x.type+'/'+x.id+'/watch?locale=IN';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Find official watch providers in India ↗';d.append(a);if(x.type==='tv'){const e=$('episodes');const h=document.createElement('h3');h.textContent='Seasons and episodes';e.append(h);if(x.seasons?.length){const sel=document.createElement('select');for(const s of x.seasons)sel.add(new Option(s.name,s.number));const ep=document.createElement('div');function show(){ep.replaceChildren();const season=x.seasons.find(s=>String(s.number)===sel.value);for(const item of season.episodes||[]){const p=document.createElement('p');p.textContent='Episode '+item.number+' · '+item.name;ep.append(p)}const a=document.createElement('a');a.href='https://www.themoviedb.org/tv/'+x.id+'/season/'+season.number;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Full season information ↗';ep.append(a)}sel.onchange=show;e.append(sel,ep);show()}else{const a=document.createElement('a');a.href='https://www.themoviedb.org/tv/'+x.id+'/seasons';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Browse seasons on TMDB ↗';e.append(a)}}$('detail').showModal()}$('dc').onclick=()=>$('detail').close();
+const $ = selector => document.querySelector(selector);
+const paths = {
+ home:'M3 10 12 3 21 10V21H15V14H9V21H3Z',
+ movies:'M3 8H21V21H3ZM3 8 2 4 20 1 21 5ZM7 3 10 7M14 2 17 6',
+ series:'M3 5H21V18H3ZM8 22H16M12 18V22',
+ saved:'M5 3H19V21L12 16 5 21Z',
+ search:'M17 17 22 22M19 10.5A8.5 8.5 0 1 1 2 10.5A8.5 8.5 0 1 1 19 10.5',
+ next:'M9 5 16 12 9 19',prev:'M15 5 8 12 15 19',plus:'M12 4V20M4 12H20',
+ tick:'M4 12 10 18 21 6',close:'M5 5 19 19M19 5 5 19',play:'M6 3 21 12 6 21Z',
+ info:'M12 11V17M12 7V7.4M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12',
+ external:'M7 17 19 5M7 5H19V17'
+};
+function icon(name) {
+ return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(name==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
+}
+const esc = v => String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const norm = v => v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s.:-]+/g,'');
+const names = new Intl.DisplayNames(['en'],{type:'language'});
+function language(x) {
+ if(!x.language) return 'Unknown';
+ try{return names.of(x.language)}catch{return x.language}
+}
+const genres = {28:'Action',12:'Adventure',16:'Animation',35:'Comedy',80:'Crime',99:'Documentary',18:'Drama',10751:'Family',14:'Fantasy',36:'History',27:'Horror',10402:'Music',9648:'Mystery',10749:'Romance',878:'Science Fiction',10770:'TV Movie',53:'Thriller',10752:'War',37:'Western',10759:'Action & Adventure',10762:'Kids',10763:'News',10764:'Reality',10765:'Sci-Fi & Fantasy',10766:'Soap',10767:'Talk',10768:'War & Politics'};
+const headings = {home:'Home',movies:'Movies',series:'Series',saved:'Watchlist',free:'Free in Telugu',telugu:'Telugu movies',shows:'Telugu series',trending:'Popular worldwide',explore:'All titles'};
+const main=$('#main'), search=$('#search'), player=$('#player');
+$('nav').innerHTML = ['home','movies','series','saved'].map(k=>'<a href="#'+k+'">'+icon(k)+headings[k]+'</a>').join('');
+$('.search').insertAdjacentHTML('afterbegin',icon('search'));
+$('#player button').innerHTML=icon('close');
+$('#player button').onclick=()=>player.close();
+player.onclose=()=>$('#player iframe').removeAttribute('src');
+function play(x){
+ if(!x.video) return;
+ $('#playing').textContent=x.title;
+ $('#player iframe').src='https://www.youtube-nocookie.com/embed/'+x.id+'?playsinline=1&rel=0&autoplay=1';
+ $('#player a').href='https://www.youtube.com/watch?v='+x.id;
+ player.showModal();
+}
+const key='teluguflix-saved';
+let saved=new Set();
+try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+const videos=catalog.map(x=>({...x,key:x.id,type:'movie',video:true,language:null,genres:[x.genre]}));
+let all=[],featured=[],slide=0,page='home',current=[],limit=36,ready=false;
+const byKey=new Map();
+const url=x=>'https://www.themoviedb.org/'+x.type+'/'+x.id;
+const art=(path,size='w342')=>path?'https://image.tmdb.org/t/p/'+size+esc(path):'';
+const image=x=>x.video?'https://i.ytimg.com/vi/'+x.id+'/hqdefault.jpg':art(x.poster);
+const year=x=>x.date?.slice(0,4);
+const rating=x=>+x.rating>0?Number(x.rating).toFixed(1):'';
+const external=(href,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'" class="btn">'+esc(label)+' '+icon('external')+'</a>';
+const link=x=>'#title/'+x.key;
+const meta=x=>'<div class="meta">'+[rating(x)?'<span class="rating">★ '+rating(x)+'</span>':'',...[year(x),x.type==='tv'?'Series':'Movie',x.runtime?Math.floor(x.runtime/60)+'h '+x.runtime%60+'m':'',x.video?'Telugu dub':language(x)].filter(Boolean).map(z=>'<span>'+esc(z)+'</span>')].join('')+'</div>';
+const round=(label,action,ic)=>'<button class="round" aria-label="'+esc(label)+'" data-act="'+action+'">'+icon(ic)+'</button>';
+function saveButton(x,small=false){
+ const s=saved.has(x.key);
+ return '<button data-save="'+x.key+'" class="'+(small?'save':'btn')+(s?' saved':'')+'" aria-pressed="'+s+'" aria-label="'+(s?'Remove ':'Save ')+esc(x.title)+(s?' from watchlist':' to watchlist')+'">'+icon(s?'tick':small?'saved':'plus')+(small?'':s?'Saved':'Watchlist')+'</button>';
+}
+function card(x) {
+ const badge=x.video?'<span class="badge play">▶ Telugu</span>':rating(x)?'<span class="badge"><i>★</i>'+rating(x)+'</span>':'';
+ const sub=x.video?x.source:[year(x),language(x),x.type==='tv'?'Series':'Movie'].filter(Boolean).join(' · ');
+ return '<article class="card"><a href="'+link(x)+'" aria-label="'+esc(x.title)+'"><div class="pic"><strong aria-hidden="true">'+esc(x.title)+'</strong>'+
+ (image(x)?'<img src="'+image(x)+'" loading="lazy" alt="">':'')+badge+'</div><h3>'+esc(x.title)+'</h3><p class="sub">'+esc(sub)+'</p></a>'+saveButton(x,true)+'</article>';
+}
+function collection(k,x){
+ switch(k){
+ case 'movies':return x.type==='movie';
+ case 'series':return x.type==='tv';
+ case 'saved':return saved.has(x.key);
+ case 'free':return x.video;
+ case 'telugu':return x.language==='te'&&x.type==='movie';
+ case 'shows':return x.language==='te'&&x.type==='tv';
+ case 'trending':return x.language!=='te'&&!x.video;
+ default:return true;
+ }
+}
+function shelf(k,title){
+ let items=all.filter(x=>collection(k,x)&&(x.poster||x.video));
+ if(k==='telugu'||k==='shows') items=items.filter(x=>x.date&&x.date<=new Date().toISOString().slice(0,10));
+ if(!items.length)return '';
+ return '<section class="shelf"><div class="rowhead"><h2>'+title+'</h2><div class="controls"><a class="more" href="#'+k+'">View all</a>'+round('Previous '+title,'left','prev')+round('Next '+title,'right','next')+'</div></div><div class="rail '+(k==='free'?'wide':'')+'">'+items.slice(0,18).map(card).join('')+'</div></section>';
+}
+function hero(){
+ const x=featured[slide], photo=x.video?image(x):art(x.backdrop,'w1280');
+ const visual=photo?'<img fetchpriority="high" src="'+photo+'" alt="">':'<img class="blur" src="'+image(x)+'" alt=""><img class="portrait" src="'+art(x.poster,'w780')+'" alt="">';
+ $('.hero').innerHTML='<div class="art">'+visual+'</div><div class="copy"><div class="label">'+(x.video?'Free in Telugu':'Telugu spotlight')+'</div><h1 class="'+(x.title.length<6?'short':'')+'">'+esc(x.title)+'</h1>'+meta(x)+'<p class="syn">'+esc(x.overview||x.genre+' · '+x.source)+'</p><div class="actions">'+(x.video?'<button class="btn primary" data-play="'+x.key+'">'+icon('play')+' Watch now</button>':'<a class="btn primary" href="'+link(x)+'">'+icon('info')+' View details</a>')+saveButton(x)+'</div></div><div class="pager">'+featured.map((m,i)=>'<button aria-label="Show '+esc(m.title)+'" aria-pressed="'+(i===slide)+'" class="dot '+(i===slide?'current':'')+'" data-slide="'+i+'"></button>').join('')+round('Previous feature','prev','prev')+round('Next feature','next','next')+'</div>';
+}
+function home(){
+ main.innerHTML='<section class="hero" aria-label="Featured titles"></section><div class="wrap">'+shelf('telugu','Popular Telugu movies')+shelf('free','Free in Telugu')+shelf('shows','Telugu series')+shelf('trending','Popular worldwide')+'</div>';
+ hero();
+ document.querySelectorAll('.rail').forEach(rail=>{
+  const [left,right]=rail.previousElementSibling.querySelectorAll('button');
+  rail.onscroll=()=>{left.disabled=rail.scrollLeft<2;right.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2};
+  rail.onscroll();
+ });
+}
+const select=(id,caption,values)=>'<select id="'+id+'" aria-label="'+caption+'">'+values.map(([v,label])=>'<option value="'+esc(v)+'">'+esc(label)+'</option>').join('')+'</select>';
+function browse(){
+ const uniq=values=>[...new Set(values.filter(Boolean))].sort();
+ const base=all.filter(x=>collection(page,x));
+ const langs=uniq(base.map(x=>x.language)).map(code=>[code,language({language:code})+' originals']).sort((a,b)=>a[1].localeCompare(b[1]));
+ const tags=uniq(base.flatMap(x=>x.genres));
+ const options=[['','All languages'],['dub','Telugu dubs'],['te','Telugu originals'],...langs.filter(([k])=>k!=='te')].filter(([k])=>!k||k==='dub'&&base.some(x=>x.video)||base.some(x=>x.language===k));
+ main.innerHTML='<div class="wrap catalog"><h1 id="heading"></h1><div class="filters">'+
+ (['home','explore','saved','trending'].includes(page)?select('kind','Format',[['','Movies & series'],['movie','Movies'],['tv','Series']]):'')+
+ (options.length>2?select('language','Language',options):'')+
+ select('genre','Genre',[['','All genres'],...tags.map(g=>[g,g])])+
+ select('order','Sort by',[['','Recommended'],['rating','Highest rated'],['date','Newest first'],['title','A to Z']])+
+ '</div><p class="count" aria-live="polite"></p><div id="results"></div></div>';
+ $('.filters').onchange=filter;
+ filter();
+}
+function filter(){
+ const q=norm(search.value),kind=$('#kind')?.value,lang=$('#language')?.value,genre=$('#genre').value,sort=$('#order').value;
+ $('#heading').textContent=page==='home'?'Search results':headings[page];
+ current=all.filter(x=>collection(page,x)&&(!kind||x.type===kind)&&(!lang||(lang==='dub'?x.video:lang===x.language))&&(!genre||x.genres.includes(genre))&&(!q||x.search.includes(q)));
+ if(sort==='title')current.sort((a,b)=>a.title.localeCompare(b.title));
+ if(sort==='date')current.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ if(sort==='rating')current.sort((a,b)=>(b.rating||0)-(a.rating||0));
+ if(!sort&&q)current.sort((a,b)=>Number(norm(b.title)===q)-Number(norm(a.title)===q));
+ $('.count').textContent=current.length.toLocaleString('en-IN')+(current.length===1?' title':' titles')+(page==='free'?' · Telugu audio listed by distributors':'');
+ limit=36;
+ results();
+}
+function results(){
+ const empty=page==='saved'&&!saved.size;
+ $('#results').innerHTML=current.length?'<div class="grid '+(page==='free'?'wide':'')+'">'+current.slice(0,limit).map(card).join('')+'</div>'+(current.length>limit?'<button class="btn load" data-act="load">Show more</button>':''):'<div class="empty"><h2>'+(empty?'Your watchlist is empty':'No matching titles')+'</h2><p>'+(empty?'Tap the bookmark on a movie or series to save it here.':'Try another title or clear your filters.')+'</p>'+(empty?'<a class="btn primary" href="#home">Browse titles</a>':'<button class="btn" data-act="reset">Clear filters</button>')+'</div>';
+}
+const detail=document.createElement('div');
+main.after(detail);
+let fromList=false, position=0;
+function showTitle(x){
+ if(!main.hidden)position=scrollY;
+ main.hidden=true;
+ detail.hidden=false;
+ document.title=x.title+' • TeluguFlix';
+ const groups={flatrate:'Subscription',free:'Free',ads:'With ads',rent:'Rent',buy:'Buy'};
+ const providers=Object.entries(x.providers||{}).filter(([k,v])=>groups[k]&&v.length).map(([k,v])=>'<p><b>'+groups[k]+'</b> · '+esc(v.join(', '))+'</p>').join('');
+ const watch=x.video?'<h3>Telugu audio · '+esc(x.source)+'</h3><p class="muted">The distributor lists this upload in Telugu. Availability depends on YouTube and your location.</p>'+external('https://www.youtube.com/watch?v='+x.id,'Open on YouTube'):
+ '<h3>Where to watch in India</h3>'+providers+'<p class="muted">'+(x.language==='te'?'TMDB lists Telugu as the original language.':'Telugu dubbing is unconfirmed.')+' Check audio tracks and availability on the provider’s page.</p>'+external(url(x)+'/watch?locale=IN',providers?'See options on TMDB':'Check providers on TMDB')+'<p class="muted">Streaming data by JustWatch</p>';
+ detail.innerHTML='<div class="wrap"><a class="back" href="#'+page+'">'+icon('prev')+' Back to '+esc(headings[page])+'</a><div class="stack">'+
+ (image(x)?'<div class="cover '+(x.video?'video':'')+'"><img src="'+(x.video?image(x):art(x.poster,'w500'))+'" alt=""></div>':'')+
+ '<section class="info"><div class="label">'+(x.video?'Official YouTube upload':x.type==='tv'?'TV series':'Movie')+'</div><h1>'+esc(x.title)+'</h1>'+meta(x)+
+ (x.genres.length?'<div class="tags">'+x.genres.map(g=>'<span>'+esc(g)+'</span>').join('')+'</div>':'')+
+ '<p>'+esc(x.overview||(x.video?'Watch this Telugu-dubbed movie from '+x.source+'.':'No synopsis available.'))+'</p><div class="actions">'+
+ (x.video?'<button class="btn primary" data-play="'+x.key+'">'+icon('play')+' Watch now</button>':x.type==='tv'?'<button class="btn primary" data-act="episodes">Episodes</button>':'')+
+ saveButton(x)+'</div><div class="box">'+watch+'</div></section></div><section class="episodes" hidden></section></div>';
+ if(x.type==='tv') seasons(x);
+ $('.back').onclick=e=>{if(fromList){e.preventDefault();history.back()}};
+ scrollTo(0,0);
+}
+function seasons(x){
+ const area=$('.episodes');
+ area.hidden=false;
+ if(!x.seasons?.length){
+  area.innerHTML=external(url(x)+'/seasons','Browse seasons on TMDB');
+  return;
+ }
+ area.innerHTML='<div class="rowhead"><h2>Seasons &amp; episodes</h2>'+select('season','Season',x.seasons.map(s=>[s.number,s.name||'Season '+s.number]))+'</div><div id="episodes"></div>';
+ const picker=$('#season');
+ function render(){
+  const s=x.seasons.find(v=>String(v.number)===picker.value);
+  const root=url(x)+'/season/'+s.number;
+  const episodes=s.episodes||[],count=episodes.length||s.count||0;
+  let start=0;
+  const list=$('#episodes');
+  list.innerHTML='<p class="muted">'+(count?count+' episode'+(count===1?'':'s')+' · ':'')+'<a target="_blank" rel="noopener noreferrer" href="'+root+'">Season information on TMDB ↗</a></p><div class="entries"></div>';
+  function more(){
+   const end=Math.min(count,start+30);
+   let rows='';
+   for(;start<end;start++){
+    const e=episodes[start]||{number:start+1};
+    const name=e.name&&e.name!=='Episode '+e.number?e.name:'Episode '+e.number;
+    rows+='<a class="episode" target="_blank" rel="noopener noreferrer" href="'+root+'/episode/'+Number(e.number)+'"><span>E'+String(e.number).padStart(2,'0')+'</span><span>'+esc(name)+(e.date?'<br><small class="muted">'+esc(e.date)+'</small>':'')+'</span>'+icon('external')+'</a>';
+   }
+   list.querySelector('.entries').insertAdjacentHTML('beforeend',rows);
+   if(start<count){
+    const btn=document.createElement('button');
+    btn.className='btn load';btn.textContent='More episodes';
+    btn.onclick=()=>{btn.remove();more()};
+    list.append(btn);
+   }
+  }
+  more();
+ }
+ picker.onchange=render;
+ render();
+}
+function route(){
+ if(!ready)return;
+ if(player.open)player.close();
+ const target=location.hash.slice(1)||'home';
+ const x=target.startsWith('title/')&&byKey.get(target.slice(6));
+ if(x){showTitle(x);return}
+ const returning=main.hidden&&target===page&&fromList;
+ detail.hidden=true;detail.replaceChildren();main.hidden=false;fromList=false;
+ page=Object.hasOwn(headings,target)?target:'home';
+ document.title=headings[page]+' • TeluguFlix';
+ document.querySelectorAll('nav a').forEach(a=>{
+  const active=a.hash==='#'+page;
+  a.classList.toggle('active',active);
+  if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+ if(returning){
+  if(page==='saved')filter();
+  scrollTo(0,position);
+  return;
+ }
+ search.value='';
+ if(page==='home')home();else browse();
+ scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+search.oninput=()=>{
+ if(!ready)return;
+ if(main.hidden){
+  const q=search.value;
+  history.replaceState(null,'','#home');route();search.value=q;
+ }
+ if(!search.value.trim()&&page==='home')home();
+ else if($('.filters'))filter();
+ else browse();
+ scrollTo(0,0);
+};
+document.addEventListener('error',e=>{
+ if(e.target.tagName==='IMG'){
+  const img=e.target;
+  if(img.closest('.art')&&!img.classList.contains('portrait')&&featured[slide].poster){
+   img.className='portrait';img.src=art(featured[slide].poster,'w780');
+  }else img.remove();
+ }
+},true);
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a'),b=e.target.closest('button');
+ if(a&&a.hash?.startsWith('#title/')&&!e.ctrlKey&&!e.metaKey)fromList=true;
+ if(a&&a.getAttribute('href')==='#'+page&&!main.hidden){e.preventDefault();route()}
+ if(!b)return;
+ const {save,act,play:video,slide:spot}=b.dataset;
+ if(save){
+  saved.has(save)?saved.delete(save):saved.add(save);
+  try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{
+   $('#status').hidden=false;$('#status').textContent='Watchlist changes are available for this session only.';
+  }
+  document.querySelectorAll('[data-save]').forEach(el=>{
+   if(el.dataset.save===save)el.outerHTML=saveButton(byKey.get(save),el.classList.contains('save'));
+  });
+  if(!main.hidden&&page==='saved')filter();
+ }
+ if(video)play(byKey.get(video));
+ if(spot!==undefined||act==='prev'||act==='next'){
+  slide=spot!==undefined?Number(spot):(slide+(act==='prev'?-1:1)+featured.length)%featured.length;
+  hero();
+ }
+ if(act==='left'||act==='right'){
+  const rail=b.closest('.rowhead').nextElementSibling;
+  rail.scrollBy({left:(act==='left'?-1:1)*rail.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ if(act==='load'){limit+=36;results()}
+ if(act==='reset')route();
+ if(act==='episodes')$('.episodes').scrollIntoView({block:'center'});
+});
+async function init(){
+ let titles=[];
+ try{
+  const response=await fetch('tmdb-catalog.json');
+  if(!response.ok)throw Error();
+  titles=(await response.json()).filter(x=>Number.isInteger(x.id)&&['movie','tv'].includes(x.type)&&x.title).map(x=>({...x,key:x.type+'-'+x.id,genres:x.genres?.length?x.genres:(x.genreIds||[]).map(id=>genres[id]).filter(Boolean)}));
+  if(!titles.length)throw Error();
+  $('#status').hidden=true;
+ }catch{
+  $('#status').textContent='The discovery catalog is temporarily unavailable. Official Telugu videos are still available.';
+ }
+ all=[...videos,...titles];
+ for(const x of all){
+  x.search=norm([x.title,x.original,x.source,...x.genres].filter(Boolean).join(' '));
+  byKey.set(x.key,x);
+ }
+ const picks=[579974,801688,256040,811941].map(id=>byKey.get('movie-'+id)).filter(Boolean);
+ const fallback=titles.filter(x=>x.type==='movie'&&x.language==='te'&&x.backdrop&&x.poster&&x.overview);
+ featured=[...new Set([...picks,...fallback])].slice(0,4).concat(videos[0]);
+ if(featured.length===1)featured=videos.slice(0,4);
+ ready=true;
+ const q=search.value;
+ route();
+ if(q){search.value=q;search.oninput()}
+}
+init();
 </script></body></html>

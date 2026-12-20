@@ -1,9 +1,17 @@
-# Telugu Flix
+# TeluguFlix V3
 
-A free, static Telugu-first movie discovery website. Includes 11 distributor-listed Telugu-dubbed movies, official YouTube embeds, genre and language filters, and a local watchlist.
+[Open TeluguFlix](https://saichandu-a.github.io/teluguflix/)
 
-## Deploy
-In repository Settings > Pages, choose Deploy from a branch, main, /(root), and Save. No server or build step is required.
+A Telugu-first movie and series guide on GitHub Pages. Search in English or by a title's original spelling. Use the bookmark to save titles on the current device. Open a series for its seasons and episode links.
 
-## Limitations
-Movie availability, ads, geographic restrictions and embedding are controlled by YouTube and the uploader. Other audio tracks are not verified. This release uses already dubbed uploads rather than an HLS audio-switching demo. Do not download or rehost copyrighted videos without permission.
+## Sources and availability
+
+* The 11 original YouTube entries retain their distributor-listed Telugu audio and official video IDs. Playback and regional availability are controlled by YouTube and the uploader.
+* TMDB original language describes the production. It does not confirm any particular provider's audio tracks. Provider listings for India come from JustWatch via TMDB. The link on each title opens the official availability guide. Season counts come from TMDB. For seasons without episode names, numbered links lead to individual TMDB records.
+* This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## Maintenance
+
+Serve the repository with `python -m http.server 8000`. For local browser checks install Playwright for Python and Chrome, then run `python smoke.py`. The smoke test blocks external media requests.
+
+The Pages workflow checks interface changes in Chrome before deployment. It publishes only index.html and tmdb-catalog.json. A scheduled refresh runs at 01:30 UTC (07:00 IST). Run the workflow manually or include `[refresh]` in a deployment commit to rebuild the catalog. Keep TMDB_API_KEY in GitHub Actions secrets. Never include credentials in public files. An incomplete catalog refresh fails before replacement.

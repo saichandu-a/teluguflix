@@ -1,0 +1,82 @@
+"""Run against the static site with Chrome on the GitHub-hosted runner."""
+import json
+import shutil
+import threading
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright
+
+data = json.loads(Path('tmdb-catalog.json').read_text())
+show = next(x for x in data if x['type'] == 'tv' and len(x.get('seasons', [])) >= 2
+            and x['seasons'][1].get('count'))
+movie = next(x for x in data if x.get('language') == 'te' and x['type'] == 'movie'
+             and x.get('original') and x.get('providers'))
+server = ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+base = f'http://127.0.0.1:{server.server_port}/'
+
+
+def smoke(browser, w, h):
+    t = browser.new_page(viewport={'width': w, 'height': h})
+    errors = []
+    t.on('pageerror', lambda e: errors.append(str(e)))
+    t.set_default_timeout(6000)
+    # Test UI and URL wiring without requesting third-party ads or playing media.
+    t.route('https://**/*', lambda r: r.abort())
+    t.goto(base)
+    t.wait_for_selector('.hero')
+    def check_width():
+        assert t.evaluate('document.documentElement.scrollWidth <= innerWidth'), t.url
+    check_width()
+    t.locator('.dot').nth(1).click()
+    title = t.locator('h1').inner_text()
+    t.locator('.copy [data-save]').click()
+    t.reload()
+    t.locator('nav a[href="#saved"]').click()
+    t.wait_for_selector('.grid .card')
+    assert title in t.locator('.card').first.inner_text()
+    t.locator('.card .save').first.click()
+    t.wait_for_selector('.empty')
+    t.locator('nav a[href="#home"]').click()
+    t.wait_for_selector('.hero')
+    t.fill('#search', movie['original'])
+    t.locator(f'.grid a[href="#title/movie-{movie["id"]}"]').click()
+    t.wait_for_selector('.info')
+    check_width()
+    assert t.locator('.box a').get_attribute('href').endswith(f'/movie/{movie["id"]}/watch?locale=IN')
+    t.locator('.back').click()
+    t.wait_for_selector('.grid')
+    assert t.input_value('#search') == movie['original']
+    t.locator('nav a[href="#series"]').click()
+    t.wait_for_function("document.querySelector('h1').innerText==='Series'")
+    t.select_option('#language', 'te')
+    n = sum(x['type']=='tv' and x.get('language')=='te' for x in data)
+    assert t.locator('.count').inner_text().startswith(str(n)+' ')
+    t.select_option('#language', '')
+    t.fill('#search', show['title'])
+    t.locator(f'.card a[href="#title/tv-{show["id"]}"]').click()
+    t.wait_for_selector('#season')
+    check_width()
+    t.select_option('#season', index=1)
+    assert f'/season/{show["seasons"][1]["number"]}/' in t.locator('.episode').first.get_attribute('href')
+    t.locator('nav a[href="#movies"]').click()
+    t.wait_for_function("document.querySelector('h1').innerText==='Movies'")
+    t.select_option('#language', 'dub')
+    assert t.locator('.card').count() == 11
+    t.locator('.card a').first.click()
+    t.locator('.info [data-play]').click()
+    assert t.locator('#player iframe').get_attribute('src').startswith('https://www.youtube-nocookie.com/embed/cl_CMV2MvF4?')
+    assert t.locator('#player a').get_attribute('href').endswith('cl_CMV2MvF4')
+    t.locator('#player button').click()
+    t.wait_for_function("!document.querySelector('iframe').hasAttribute('src')")
+    assert not errors, errors
+    t.close()
+    print('Passed', w, h, flush=True)
+
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
+    for size in [(1366, 850), (390, 844), (320, 640), (768, 1024)]:
+        smoke(browser, *size)
+    browser.close()
+server.shutdown()
